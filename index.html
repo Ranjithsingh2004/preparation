@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e1413">
+<meta name="robots" content="noindex, nofollow">
+<title>TEAL Interview — Command Center</title>
+<style>
+  :root{
+    --bg:#0e1413;
+    --surface:#161e1c;
+    --surface-2:#1b2523;
+    --border:#26322f;
+    --border-strong:#31413e;
+    --text:#e7edeb;
+    --muted:#93a5a1;
+    --muted-2:#748581;
+    --accent:#0D5C57;
+    --accent-light:#7ad6c9;
+    --accent-dim:rgba(13,92,87,.22);
+    --radius:14px;
+    --maxw:760px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  [hidden]{display:none !important;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji",sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    overflow-x:hidden;
+    padding-bottom:env(safe-area-inset-bottom);
+    -webkit-font-smoothing:antialiased;
+  }
+  code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;}
+
+  /* ---------- Sticky top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:linear-gradient(180deg,#0e1413 0%,#0e1413 82%,rgba(14,20,19,.96) 100%);
+    border-bottom:1px solid var(--border);
+    padding-top:env(safe-area-inset-top);
+  }
+  .cd{
+    max-width:var(--maxw);margin:0 auto;
+    padding:12px 16px 10px;
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  .cd-left{display:flex;flex-direction:column;gap:2px;min-width:0;}
+  .cd-eyebrow{
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent-light);font-weight:600;
+  }
+  #cd-num{
+    font-size:30px;line-height:1.1;font-weight:650;
+    color:#bfeee6;
+    font-variant-numeric:tabular-nums;
+    letter-spacing:.01em;
+  }
+  #cd-num.done{font-size:20px;font-weight:600;color:var(--accent-light);letter-spacing:0;}
+  .cd-meta{
+    text-align:right;font-size:11.5px;color:var(--muted);line-height:1.35;flex-shrink:0;
+  }
+  .cd-meta b{color:var(--text);font-weight:600;}
+
+  /* ---------- Tab bar ---------- */
+  .tabs{
+    display:flex;gap:6px;overflow-x:auto;scroll-behavior:smooth;
+    max-width:var(--maxw);margin:0 auto;
+    padding:8px 12px 10px;
+    scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{
+    flex:0 0 auto;
+    appearance:none;border:1px solid var(--border-strong);
+    background:var(--surface);color:var(--muted);
+    font:inherit;font-size:13.5px;font-weight:600;
+    padding:9px 14px;border-radius:999px;cursor:pointer;
+    white-space:nowrap;min-height:38px;
+    transition:background .12s ease,color .12s ease,border-color .12s ease;
+  }
+  .tab:hover{color:var(--text);}
+  .tab.active{
+    background:var(--accent);border-color:var(--accent);color:#ffffff;
+  }
+
+  /* ---------- Layout ---------- */
+  main{max-width:var(--maxw);margin:0 auto;padding:16px 16px 40px;}
+  .section{animation:fade .18s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+  @media (prefers-reduced-motion:reduce){.section{animation:none;} }
+
+  .section-title{
+    font-size:20px;font-weight:700;margin:2px 0 4px;letter-spacing:-.01em;
+  }
+  .section-sub{color:var(--muted);font-size:13.5px;margin:0 0 14px;}
+
+  .card{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius);padding:14px 15px;margin:0 0 12px;
+  }
+  .card h3{
+    margin:0 0 8px;font-size:14px;letter-spacing:.02em;
+    color:var(--accent-light);font-weight:700;text-transform:uppercase;
+  }
+  .card p{margin:0 0 8px;}
+  .card p:last-child{margin-bottom:0;}
+
+  .group-label{
+    font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--accent-light);margin:20px 4px 8px;
+  }
+  .group-label:first-of-type{margin-top:4px;}
+
+  /* ---------- Checklist rows ---------- */
+  .checks{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius);overflow:hidden;
+  }
+  .check{
+    display:flex;gap:13px;align-items:flex-start;
+    padding:13px 14px;min-height:48px;cursor:pointer;
+    border-top:1px solid var(--border);
+  }
+  .check:first-child{border-top:none;}
+  .check input{
+    appearance:auto;
+    flex:0 0 auto;width:23px;height:23px;margin:0;
+    accent-color:var(--accent);
+    cursor:pointer;
+  }
+  .check .ct{flex:1 1 auto;padding-top:1px;font-size:15px;}
+  .check .ct .t-time{color:var(--accent-light);font-weight:700;}
+  .check input:checked ~ .ct{color:var(--muted-2);text-decoration:line-through;text-decoration-color:var(--border-strong);}
+
+  /* skip group (do not study) */
+  .checks.skip{border-style:dashed;border-color:var(--border-strong);background:transparent;}
+  .checks.skip .check .ct{color:var(--muted);}
+  .pill{
+    display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);border:1px solid var(--border-strong);
+    border-radius:6px;padding:2px 7px;vertical-align:middle;margin-left:2px;
+  }
+
+  /* ---------- Cheat sheet inline code ---------- */
+  code{
+    background:var(--surface-2);border:1px solid var(--border);
+    border-radius:6px;padding:1px 6px;font-size:13px;
+    color:#d7e7e4;word-break:break-word;
+  }
+  .card.cheat p{font-size:14.5px;line-height:1.6;}
+  .k{color:var(--accent-light);font-weight:700;}
+
+  /* ---------- Pitch ---------- */
+  .pitch{
+    background:var(--surface);border:1px solid var(--border);
+    border-left:3px solid var(--accent);
+    border-radius:var(--radius);padding:16px 17px;margin:0 0 16px;
+    font-size:15.5px;line-height:1.62;
+  }
+  .pitch .q{color:var(--accent-light);font-weight:700;}
+
+  /* ---------- STAR stories ---------- */
+  .story{
+    background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    padding:12px 14px;margin:0 0 10px;display:flex;gap:12px;
+  }
+  .story .n{
+    flex:0 0 auto;width:26px;height:26px;border-radius:50%;
+    background:var(--accent-dim);border:1px solid var(--accent);
+    color:var(--accent-light);font-weight:700;font-size:13px;
+    display:flex;align-items:center;justify-content:center;margin-top:1px;
+  }
+  .story .body{flex:1 1 auto;min-width:0;}
+  .story .body .st{font-size:15px;line-height:1.45;}
+  .tag{
+    display:inline-block;margin-top:7px;font-size:11.5px;font-weight:600;
+    color:var(--accent-light);background:var(--accent-dim);
+    border:1px solid var(--accent);border-radius:6px;padding:2px 8px;
+  }
+
+  /* ---------- Q&A ---------- */
+  .qa .q{font-weight:700;color:var(--text);margin:0 0 5px;font-size:15px;}
+  .qa .a{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55;}
+  .qa .a .stop{color:var(--accent-light);font-weight:600;}
+
+  /* ---------- Company ---------- */
+  .facts{margin:0;padding:0;list-style:none;}
+  .facts li{padding:9px 0;border-top:1px solid var(--border);font-size:14.5px;line-height:1.5;}
+  .facts li:first-child{border-top:none;}
+  .facts .lbl{color:var(--accent-light);font-weight:700;display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;}
+
+  /* ---------- Questions to ask ---------- */
+  .ask{margin:0;padding:0;list-style:none;counter-reset:q;}
+  .ask li{
+    background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    padding:13px 14px 13px 46px;margin:0 0 10px;position:relative;font-size:15px;line-height:1.45;
+  }
+  .ask li::before{
+    counter-increment:q;content:counter(q);
+    position:absolute;left:13px;top:12px;
+    width:23px;height:23px;border-radius:50%;
+    background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent-light);
+    font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;
+  }
+
+  /* ---------- Footer / reset ---------- */
+  footer{
+    max-width:var(--maxw);margin:8px auto 0;padding:22px 16px 10px;
+    text-align:center;border-top:1px solid var(--border);
+  }
+  #reset-all{
+    appearance:none;background:transparent;border:1px solid var(--border-strong);
+    color:var(--muted);font:inherit;font-size:12.5px;
+    padding:7px 14px;border-radius:8px;cursor:pointer;
+  }
+  #reset-all:hover{color:var(--text);border-color:var(--muted-2);}
+  .foot-note{color:var(--muted-2);font-size:11.5px;margin:12px 0 0;}
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="cd">
+      <div class="cd-left">
+        <div class="cd-eyebrow">Interview in</div>
+        <div id="cd-num" aria-live="polite">--h --m --s</div>
+      </div>
+      <div class="cd-meta">
+        <b>TEAL India</b> · Data Engineer<br>
+        Thu 24 Jul · 3:00 PM IST
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" data-tab="today"   role="tab">Today</button>
+      <button class="tab" data-tab="check"   role="tab">Checklist</button>
+      <button class="tab" data-tab="cheat"   role="tab">Cheat Sheet</button>
+      <button class="tab" data-tab="stories" role="tab">My Stories</button>
+      <button class="tab" data-tab="resume"  role="tab">Resume Q&amp;A</button>
+      <button class="tab" data-tab="company" role="tab">Company</button>
+      <button class="tab" data-tab="ask"     role="tab">Questions</button>
+    </nav>
+  </div>
+
+  <main>
+
+    <!-- ===================== TODAY ===================== -->
+    <section class="section" data-tab="today" role="tabpanel">
+      <h2 class="section-title">Right Now — Wed 23 Jul</h2>
+      <p class="section-sub">Remaining blocks today. Tick them off as you go.</p>
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="t1">
+          <span class="ct"><span class="t-time">14:00–15:15</span> — Concurrency &amp; ops: GIL basics; threads/asyncio for I/O-bound work (scraping) vs multiprocessing for CPU-bound (OCR/parsing); logging over print</span></label>
+        <label class="check"><input type="checkbox" id="t2">
+          <span class="ct"><span class="t-time">15:30–17:00</span> — Rehearse all 8 STAR stories aloud (see <b>My Stories</b>)</span></label>
+        <label class="check"><input type="checkbox" id="t3">
+          <span class="ct"><span class="t-time">17:15–18:30</span> — Mock interview #2 (self-recorded), 45 min mixed coding+behavioral+resume, then 30 min review</span></label>
+        <label class="check"><input type="checkbox" id="t4">
+          <span class="ct"><span class="t-time">18:45–19:45</span> — Closed-book mixed review, log every miss</span></label>
+        <label class="check"><input type="checkbox" id="t5">
+          <span class="ct"><span class="t-time">19:45–20:30</span> — Full resume walkthrough rehearsal (2–3 min), finalize questions to ask (see <b>Questions</b>)</span></label>
+        <label class="check"><input type="checkbox" id="t6">
+          <span class="ct"><span class="t-time">20:30+</span> — TAPER: light flashcard skim only, no new material, logistics, sleep by 22:30</span></label>
+      </div>
+    </section>
+
+    <!-- ===================== CHECKLIST ===================== -->
+    <section class="section" data-tab="check" role="tabpanel">
+      <h2 class="section-title">Last-24-Hours Checklist</h2>
+      <p class="section-sub">Progress is saved on this device.</p>
+
+      <div class="group-label">Revise only · closed book · ~90 min tonight</div>
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="rv1"><span class="ct">Error-log flashcards — every card missed, until clean</span></label>
+        <label class="check"><input type="checkbox" id="rv2"><span class="ct">HTTP: status families; 401 vs 403; 429 + Retry-After; JWT vs session one-liner</span></label>
+        <label class="check"><input type="checkbox" id="rv3"><span class="ct">SQL: RANK-per-partition template + running-total template, from memory</span></label>
+        <label class="check"><input type="checkbox" id="rv4"><span class="ct">Regex: greedy vs lazy, lookahead/lookbehind, one currency pattern, one date pattern</span></label>
+        <label class="check"><input type="checkbox" id="rv5"><span class="ct">One-liners: RabbitMQ vs Kafka; inverted index + analyzers</span></label>
+        <label class="check"><input type="checkbox" id="rv6"><span class="ct">8 STAR story titles (not full rewrite) + 90-second intro, spoken once</span></label>
+        <label class="check"><input type="checkbox" id="rv7"><span class="ct">TEAL domain skim (see <b>Company</b>)</span></label>
+      </div>
+
+      <div class="group-label">Do NOT study <span class="pill">Skip</span></div>
+      <div class="checks skip">
+        <label class="check"><input type="checkbox" id="dn1"><span class="ct">New DSA topics: DP, advanced graphs, tries</span></label>
+        <label class="check"><input type="checkbox" id="dn2"><span class="ct">Anything never touched before: Kafka internals, Grafana config, Scrapy code</span></label>
+        <label class="check"><input type="checkbox" id="dn3"><span class="ct">Long tutorials/videos, hard new problems</span></label>
+      </div>
+
+      <div class="group-label">Logistics · tonight</div>
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="lg1"><span class="ct">Confirm with recruiter: format, exact time, interviewer name(s), round type</span></label>
+        <label class="check"><input type="checkbox" id="lg2"><span class="ct">If in-person: office is Bengaluru Indiranagar — traffic buffer, arrive 15 min early</span></label>
+        <label class="check"><input type="checkbox" id="lg3"><span class="ct">If remote: test camera/mic/internet/editor, quiet room, charged laptop + phone hotspot backup, join 5 min early</span></label>
+        <label class="check"><input type="checkbox" id="lg4"><span class="ct">Two printed resume copies or resume open in a tab</span></label>
+        <label class="check"><input type="checkbox" id="lg5"><span class="ct">Pen + paper, water</span></label>
+        <label class="check"><input type="checkbox" id="lg6"><span class="ct">Questions written down, phone on silent</span></label>
+      </div>
+
+      <div class="group-label">Sleep &amp; day-of · 24 Jul</div>
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="sd1"><span class="ct">Sleep 7.5–8 hours, no late caffeine</span></label>
+        <label class="check"><input type="checkbox" id="sd2"><span class="ct">Morning: 20-min flashcard skim max, real breakfast, log in early, slow breathing</span></label>
+        <label class="check"><input type="checkbox" id="sd3"><span class="ct">In the room: clarify before coding, think aloud, state assumptions, test code, state complexity unprompted</span></label>
+        <label class="check"><input type="checkbox" id="sd4"><span class="ct">If stuck: narrate approach and simplify</span></label>
+        <label class="check"><input type="checkbox" id="sd5"><span class="ct">Lean on real stories: OCR on messy scans, fraud scoring, Automation Limit Zero</span></label>
+        <label class="check"><input type="checkbox" id="sd6"><span class="ct">Close with your questions, then the timeline question. Send a thank-you note within 24h</span></label>
+      </div>
+    </section>
+
+    <!-- ===================== CHEAT SHEET ===================== -->
+    <section class="section" data-tab="cheat" role="tabpanel">
+      <h2 class="section-title">Quick Reference</h2>
+      <p class="section-sub">Skim, don't cram.</p>
+
+      <div class="card cheat">
+        <h3>HTTP</h3>
+        <p><span class="k">2xx</span> success (200/201/204) · <span class="k">3xx</span> redirect (301 permanent / 302 temporary / 304) · <span class="k">4xx</span> client (401 unauthenticated / 403 forbidden / 404 / 429 rate-limited) · <span class="k">5xx</span> server.</p>
+        <p><b>JWT</b> = stateless, signed not encrypted, sent as <code>Authorization: Bearer</code>. <b>Session</b> = server-stored state, client holds cookie. <b>429</b> → back off, honor <code>Retry-After</code>.</p>
+      </div>
+
+      <div class="card cheat">
+        <h3>SQL</h3>
+        <p><b>2nd-highest per group</b> → <code>RANK() OVER (PARTITION BY dept ORDER BY salary DESC)</code> in a CTE, filter rank=2.</p>
+        <p><b>Running total</b> → <code>SUM(amt) OVER (PARTITION BY acct ORDER BY dt)</code>.</p>
+        <p><b>Dedupe latest</b> → <code>ROW_NUMBER() OVER (PARTITION BY key ORDER BY updated_at DESC) = 1</code>.</p>
+      </div>
+
+      <div class="card cheat">
+        <h3>Regex</h3>
+        <p>Greedy <code>.*</code> grabs to last match; lazy <code>.*?</code> grabs each. Lookahead <code>(?=...)</code>/<code>(?!...)</code>, lookbehind <code>(?&lt;=...)</code>/<code>(?&lt;!...)</code> — zero-width, don't consume. Catastrophic backtracking = nested ambiguous quantifiers on bad input.</p>
+      </div>
+
+      <div class="card cheat">
+        <h3>Queues</h3>
+        <p><b>RabbitMQ / SQS</b> = one message to one consumer, deleted after ack, supports DLQ for poison messages. <b>Kafka</b> = retained partitioned log, replayable, consumer-group offsets. <b>TEAL uses RabbitMQ</b> in production for distributed scrapers.</p>
+      </div>
+
+      <div class="card cheat">
+        <h3>Search</h3>
+        <p><b>Inverted index</b> = term → posting list of doc IDs. <b>Analyzer</b> = tokenize, lowercase, stem, stop-words (index-time and query-time must match). Relevance via TF-IDF / BM25.</p>
+      </div>
+
+      <div class="card cheat">
+        <h3>OCR / PDF</h3>
+        <p><b>Native PDF</b> → PyMuPDF (fast + layout) or pdfplumber (tables/coordinates). <b>Scanned PDF</b> = an image — pdfplumber/PyMuPDF <b>CANNOT</b> OCR it — render then Tesseract/pytesseract or cloud OCR.</p>
+      </div>
+
+      <div class="card cheat">
+        <h3>Concurrency</h3>
+        <p><b>GIL</b> = one thread executes Python bytecode at a time. Threads/asyncio → I/O-bound (scraping). Multiprocessing → CPU-bound (OCR/parsing).</p>
+      </div>
+    </section>
+
+    <!-- ===================== MY STORIES ===================== -->
+    <section class="section" data-tab="stories" role="tabpanel">
+      <h2 class="section-title">Story Bank</h2>
+      <p class="section-sub">90-second pitch, then 8 STAR stories.</p>
+
+      <div class="pitch">
+        <span class="q">&ldquo;</span>I build systems that turn messy real-world data into something structured and reliable. Most recently at Vidal Health, a health insurer, on pharmacy preauthorization automation — systems handling roughly ten to twenty thousand requests a week. I built OCR pipelines pulling structured fields out of messy scanned medical documents, regex and rule-based parsers, ICD-10 validation, and a fraud-scoring engine. The piece I&rsquo;m proudest of is a redesign where eligible requests skip the OCR and AI path entirely through metadata lookups — cost and latency engineering: deciding what doesn&rsquo;t need heavy compute. Before that, at Spinabot, I built and shipped ChatbotBuilder, a production platform on FastAPI with a Salesforce CRM integration. What pulls me to TEAL is that this is the same problem at much larger scale — land records across 900+ government sources, mostly scanned, multiple languages. That&rsquo;s the work I&rsquo;ve been doing for a year, and I want to do it at that scale.<span class="q">&rdquo;</span>
+      </div>
+
+      <div class="story"><div class="n">1</div><div class="body">
+        <div class="st">Owning the OCR pipeline end to end (ingestion to validation to reporting)</div>
+        <span class="tag">Proves: Ownership</span></div></div>
+
+      <div class="story"><div class="n">2</div><div class="body">
+        <div class="st">Unclear drug-interaction requirements, built against a 1,921-drug master list, iterated</div>
+        <span class="tag">Proves: Navigate ambiguity</span></div></div>
+
+      <div class="story"><div class="n">3</div><div class="body">
+        <div class="st">Automation Limit Zero — found the path that skips expensive compute</div>
+        <span class="tag">Proves: Thinks programmatically</span></div></div>
+
+      <div class="story"><div class="n">4</div><div class="body">
+        <div class="st">RPA claims processing replacing manual Excel work</div>
+        <span class="tag">Proves: Identify automation</span></div></div>
+
+      <div class="story"><div class="n">5</div><div class="body">
+        <div class="st">A production bug diagnosed under pressure</div>
+        <span class="tag">Proves: Gets things done</span></div></div>
+
+      <div class="story"><div class="n">6</div><div class="body">
+        <div class="st">Salesforce integration at Spinabot — third-party system, reliability</div>
+        <span class="tag">Proves: Ship something reliable</span></div></div>
+
+      <div class="story"><div class="n">7</div><div class="body">
+        <div class="st">Learning LangGraph fast to ship ChatbotBuilder</div>
+        <span class="tag">Proves: Learn quickly</span></div></div>
+
+      <div class="story"><div class="n">8</div><div class="body">
+        <div class="st">A time your first approach was wrong and you changed it</div>
+        <span class="tag">Proves: Empathy and humility</span></div></div>
+    </section>
+
+    <!-- ===================== RESUME Q&A ===================== -->
+    <section class="section" data-tab="resume" role="tabpanel">
+      <h2 class="section-title">Resume Q&amp;A</h2>
+      <p class="section-sub">The vulnerable questions — condensed answers.</p>
+
+      <div class="card qa">
+        <p class="q">&ldquo;JD wants 2–5 years, I have ~1&rdquo;</p>
+        <p class="a">A year of production ownership at two startups — tens of thousands of weekly requests, real integrations, real debugging. I ramp fast. <span class="stop">[stop talking]</span></p>
+      </div>
+      <div class="card qa">
+        <p class="q">&ldquo;You&rsquo;re AI, this is data engineering&rdquo;</p>
+        <p class="a">The system around a model is the same job — ingestion, parsing, APIs, reliability. Most of my Vidal work was the pipeline, not the model.</p>
+      </div>
+      <div class="card qa">
+        <p class="q">&ldquo;No hands-on RabbitMQ/Solr&rdquo;</p>
+        <p class="a">Haven&rsquo;t run them in production. I understand the model, and I&rsquo;ve built equivalent reliability logic by hand. I learn tools fastest by shipping with them.</p>
+      </div>
+      <div class="card qa">
+        <p class="q">&ldquo;Scraping lighter than parsing&rdquo;</p>
+        <p class="a">True. My depth is transformation — OCR, regex, validation. Ingestion is what I want to grow into.</p>
+      </div>
+      <div class="card qa">
+        <p class="q">&ldquo;Vidal internship just ended&rdquo;</p>
+        <p class="a">Fixed-term internship concluded. Immediate joiner.</p>
+      </div>
+      <div class="card qa">
+        <p class="q">&ldquo;Final-year student, available full time?&rdquo;</p>
+        <p class="a">Confirm graduation and availability clearly, no ambiguity.</p>
+      </div>
+      <div class="card qa">
+        <p class="q">&ldquo;Are the numbers real?&rdquo;</p>
+        <p class="a">Know the source of every figure. Say &ldquo;roughly, based on observed volume&rdquo; if it&rsquo;s an estimate, not a dashboard metric.</p>
+      </div>
+    </section>
+
+    <!-- ===================== COMPANY ===================== -->
+    <section class="section" data-tab="company" role="tabpanel">
+      <h2 class="section-title">Company Snapshot</h2>
+      <p class="section-sub">TEAL India — Terra Economics and Analytics Lab.</p>
+      <div class="card">
+        <ul class="facts">
+          <li><span class="lbl">Who</span>Bengaluru (Indiranagar), founded 2018. ~71 employees.</li>
+          <li><span class="lbl">Founders</span>Kshitij Batra (CEO, economist, ex-Housing.com/IDFC/World Bank) and Rohan Shridhar (COO, real estate lawyer).</li>
+          <li><span class="lbl">Product</span>Property title / due-diligence intelligence — aggregates 900+ government/court/tribunal sources, cleans/translates/links via AI/ML. Positioned as &ldquo;CIBIL for property.&rdquo;</li>
+          <li><span class="lbl">Clients</span>HDFC, Kotak Mahindra, HomeFirst, ICICI, Bajaj Finserv.</li>
+          <li><span class="lbl">Funding</span>~$2.71M total (Info Edge seed 2019, Omidyar-led Pre-Series A 2022).</li>
+          <li><span class="lbl">Stack</span>Python, RabbitMQ, SQL/Postgres, React/Node. JD also lists Solr, AWS, Tesseract, Grafana as nice-to-haves.</li>
+          <li><span class="lbl">Interview pattern</span>One technical round (practical Python/parsing + light DSA + resume), then a culture round with the manager.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== QUESTIONS ===================== -->
+    <section class="section" data-tab="ask" role="tabpanel">
+      <h2 class="section-title">Questions to Ask Them</h2>
+      <p class="section-sub">Close with these, then the timeline question.</p>
+      <ol class="ask">
+        <li>How is the data team structured today, and who would I work with daily?</li>
+        <li>What does the scraping/parsing stack look like now — still Python + RabbitMQ? Where does Solr fit?</li>
+        <li>What would my first project likely be?</li>
+        <li>How do you balance shipping speed against pipeline reliability on a small team?</li>
+        <li>What does success look like for this role at 6 months?</li>
+        <li>What&rsquo;s the biggest data-quality headache right now?</li>
+      </ol>
+    </section>
+
+    <footer>
+      <button id="reset-all" type="button">Reset all checkboxes</button>
+      <p class="foot-note">Private prep tool · progress saved locally on this device</p>
+    </footer>
+  </main>
+
+<script>
+(function(){
+  "use strict";
+
+  var STORE = window.localStorage;
+  function get(k){ try{ return STORE.getItem(k); }catch(e){ return null; } }
+  function set(k,v){ try{ STORE.setItem(k,v); }catch(e){} }
+  function del(k){ try{ STORE.removeItem(k); }catch(e){} }
+
+  /* ---------- Countdown ---------- */
+  var TARGET = new Date("2026-07-24T15:00:00+05:30").getTime();
+  var cdNum  = document.getElementById("cd-num");
+  var eyebrow = document.querySelector(".cd-eyebrow");
+  var timer = null;
+
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+
+  function tick(){
+    var diff = TARGET - Date.now();
+    if(diff <= 0){
+      cdNum.textContent = "Good luck — you've done the work.";
+      cdNum.classList.add("done");
+      if(eyebrow){ eyebrow.style.display = "none"; }
+      if(timer){ clearInterval(timer); timer = null; }
+      return;
+    }
+    var total = Math.floor(diff / 1000);
+    var h = Math.floor(total / 3600);
+    var m = Math.floor((total % 3600) / 60);
+    var s = total % 60;
+    cdNum.textContent = h + "h " + pad(m) + "m " + pad(s) + "s";
+  }
+
+  /* ---------- Tabs ---------- */
+  var TAB_KEY = "teal:tab";
+  var tabs = document.querySelectorAll(".tab");
+  var sections = document.querySelectorAll(".section");
+
+  function showTab(name){
+    for(var i = 0; i < sections.length; i++){
+      sections[i].hidden = (sections[i].getAttribute("data-tab") !== name);
+    }
+    for(var j = 0; j < tabs.length; j++){
+      var on = (tabs[j].getAttribute("data-tab") === name);
+      tabs[j].classList.toggle("active", on);
+      tabs[j].setAttribute("aria-selected", on ? "true" : "false");
+    }
+    set(TAB_KEY, name);
+    window.scrollTo(0, 0);
+  }
+
+  function isValidTab(name){
+    for(var i = 0; i < tabs.length; i++){
+      if(tabs[i].getAttribute("data-tab") === name){ return true; }
+    }
+    return false;
+  }
+
+  /* ---------- Checkbox persistence ---------- */
+  var CK = "teal:ck:";
+  var boxes = document.querySelectorAll('input[type="checkbox"][id]');
+
+  function initChecks(){
+    for(var i = 0; i < boxes.length; i++){
+      var cb = boxes[i];
+      if(get(CK + cb.id) === "1"){ cb.checked = true; }
+      cb.addEventListener("change", function(){
+        if(this.checked){ set(CK + this.id, "1"); }
+        else{ del(CK + this.id); }
+      });
+    }
+  }
+
+  function resetAll(){
+    if(!window.confirm("Reset all checkboxes? This clears your saved progress on this device.")){ return; }
+    for(var i = 0; i < boxes.length; i++){
+      boxes[i].checked = false;
+      del(CK + boxes[i].id);
+    }
+  }
+
+  /* ---------- Wire up ---------- */
+  function init(){
+    initChecks();
+
+    for(var i = 0; i < tabs.length; i++){
+      tabs[i].addEventListener("click", function(){
+        showTab(this.getAttribute("data-tab"));
+      });
+    }
+
+    var resetBtn = document.getElementById("reset-all");
+    if(resetBtn){ resetBtn.addEventListener("click", resetAll); }
+
+    var saved = get(TAB_KEY);
+    showTab(isValidTab(saved) ? saved : "today");
+
+    tick();
+    timer = setInterval(tick, 1000);
+  }
+
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
