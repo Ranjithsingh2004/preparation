@@ -6,46 +6,23 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0e1413">
 <meta name="robots" content="noindex, nofollow">
-<title>TEAL Interview — Command Center</title>
+<title>TEAL Round 2 — EM Command Center</title>
 <style>
   :root{
-    --bg:#0e1413;
-    --surface:#161e1c;
-    --surface-2:#1b2523;
-    --border:#26322f;
-    --border-strong:#31413e;
-    --text:#e7edeb;
-    --muted:#93a5a1;
-    --muted-2:#748581;
-    --accent:#0D5C57;
-    --accent-2:#0f7a72;
-    --accent-light:#7ad6c9;
-    --accent-dim:rgba(13,92,87,.22);
-    --gold:#f5c451;
-    --gold-dim:rgba(245,196,81,.16);
-    --radius:14px;
-    --maxw:780px;
+    --bg:#0e1413;--surface:#161e1c;--surface-2:#1b2523;--border:#26322f;--border-strong:#31413e;
+    --text:#e7edeb;--muted:#93a5a1;--muted-2:#748581;
+    --accent:#0D5C57;--accent-2:#0f7a72;--accent-light:#7ad6c9;--accent-dim:rgba(13,92,87,.22);
+    --gold:#f5c451;--gold-dim:rgba(245,196,81,.16);
+    --radius:14px;--maxw:800px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   [hidden]{display:none !important;}
   html{-webkit-text-size-adjust:100%;}
-  body{
-    margin:0;background:var(--bg);color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji",sans-serif;
-    font-size:16px;line-height:1.5;overflow-x:hidden;
-    padding-bottom:env(safe-area-inset-bottom);
-    -webkit-font-smoothing:antialiased;
-  }
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:16px;line-height:1.5;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom);-webkit-font-smoothing:antialiased;}
   code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;}
   a{color:var(--accent-light);}
 
-  /* ---------- Sticky top bar ---------- */
-  .topbar{
-    position:sticky;top:0;z-index:20;
-    background:linear-gradient(180deg,#0e1413 0%,#0e1413 84%,rgba(14,20,19,.94) 100%);
-    border-bottom:1px solid var(--border);
-    padding-top:env(safe-area-inset-top);
-  }
+  .topbar{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#0e1413 0%,#0e1413 84%,rgba(14,20,19,.94) 100%);border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top);}
   .cd{max-width:var(--maxw);margin:0 auto;padding:12px 16px 8px;display:flex;align-items:center;justify-content:space-between;gap:14px;}
   .cd-left{display:flex;flex-direction:column;gap:1px;min-width:0;}
   .cd-eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-light);font-weight:600;}
@@ -53,32 +30,17 @@
   #cd-num.done{font-size:19px;font-weight:600;color:var(--accent-light);letter-spacing:0;}
   .cd-sub{font-size:11.5px;color:var(--muted);margin-top:2px;}
   .cd-sub b{color:var(--text);font-weight:600;}
-
-  /* Readiness ring */
-  .ring{
-    --pct:0%;
-    width:60px;height:60px;flex:0 0 auto;border:none;padding:0;cursor:pointer;
-    border-radius:50%;position:relative;
-    background:conic-gradient(var(--accent-light) var(--pct), var(--border) 0);
-    display:grid;place-items:center;transition:background .5s ease;
-  }
+  .ring{--pct:0%;width:60px;height:60px;flex:0 0 auto;border:none;padding:0;cursor:pointer;border-radius:50%;position:relative;background:conic-gradient(var(--accent-light) var(--pct), var(--border) 0);display:grid;place-items:center;transition:background .5s ease;}
   .ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--surface);}
   .ring-txt{position:relative;display:flex;flex-direction:column;align-items:center;line-height:1;}
   .ring-pct{font-size:15px;font-weight:750;color:#e7f6f3;}
   .ring-lbl{font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:2px;}
-
-  /* Tab bar */
   .tabs{display:flex;gap:6px;overflow-x:auto;max-width:var(--maxw);margin:0 auto;padding:6px 12px 10px;scrollbar-width:none;}
   .tabs::-webkit-scrollbar{display:none;}
-  .tab{
-    flex:0 0 auto;appearance:none;border:1px solid var(--border-strong);background:var(--surface);color:var(--muted);
-    font:inherit;font-size:13px;font-weight:600;padding:8px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:38px;
-    transition:background .12s,color .12s,border-color .12s,transform .08s;
-  }
+  .tab{flex:0 0 auto;appearance:none;border:1px solid var(--border-strong);background:var(--surface);color:var(--muted);font:inherit;font-size:13px;font-weight:600;padding:8px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:38px;transition:background .12s,color .12s,border-color .12s,transform .08s;}
   .tab:active{transform:scale(.95);}
   .tab.active{background:linear-gradient(135deg,var(--accent),var(--accent-2));border-color:var(--accent-2);color:#fff;box-shadow:0 2px 12px -4px var(--accent);}
 
-  /* Layout */
   main{max-width:var(--maxw);margin:0 auto;padding:16px 16px 44px;}
   .section{animation:fade .2s ease;}
   @keyframes fade{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:none;}}
@@ -89,8 +51,13 @@
   .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 15px;margin:0 0 12px;}
   .card h3{margin:0 0 8px;font-size:14px;letter-spacing:.02em;color:var(--accent-light);font-weight:700;text-transform:uppercase;}
   .card p{margin:0 0 8px;}.card p:last-child{margin-bottom:0;}
+  .card ul,.card ol{margin:2px 0 4px;padding-left:20px;}
+  .card li{margin:0 0 6px;font-size:14.5px;line-height:1.5;}
+  .card li:last-child{margin-bottom:0;}
+  .card li b,.card p b{color:var(--text);}
+  .lead{font-size:13px;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin:18px 3px 9px;}
+  .lead:first-child{margin-top:2px;}
 
-  /* ---------- Gamified status panel ---------- */
   .status{background:linear-gradient(160deg,#182220,#14201d);border:1px solid var(--border-strong);border-radius:16px;padding:15px 16px;margin:0 0 18px;position:relative;overflow:hidden;}
   .status::after{content:"";position:absolute;top:-40%;right:-10%;width:180px;height:180px;background:radial-gradient(circle,rgba(13,92,87,.25),transparent 70%);pointer-events:none;}
   .status-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;position:relative;}
@@ -99,9 +66,6 @@
   .pct-big{font-size:26px;font-weight:800;color:#e7f6f3;font-variant-numeric:tabular-nums;line-height:1;}
   .bar{height:9px;background:#0e1614;border:1px solid var(--border);border-radius:99px;overflow:hidden;margin:11px 0 0;}
   .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-light));transition:width .5s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 12px -2px var(--accent-light);}
-  .bar.sm{height:6px;margin-top:7px;}
-  .bar.sm i{background:linear-gradient(90deg,var(--accent),var(--accent-light));box-shadow:none;}
-
   .badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;position:relative;}
   .badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:6px 10px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--muted-2);opacity:.72;transition:all .3s ease;}
   .badge i{font-size:13px;filter:grayscale(1);opacity:.6;transition:all .3s ease;}
@@ -110,7 +74,6 @@
   .badge.pop{animation:pop .5s ease;}
   @keyframes pop{0%{transform:scale(1);}40%{transform:scale(1.18);}100%{transform:scale(1);}}
 
-  /* ---------- Group headers with progress ---------- */
   .glabel{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:22px 3px 7px;}
   .glabel:first-of-type{margin-top:4px;}
   .glabel-t{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-light);}
@@ -120,11 +83,6 @@
   .gbar{height:5px;background:#0e1614;border:1px solid var(--border);border-radius:99px;overflow:hidden;margin:0 3px 9px;}
   .gbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-light));transition:width .45s cubic-bezier(.2,.7,.2,1);}
 
-  .today-prog{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:11px 14px;margin:0 0 16px;}
-  .today-prog #todayCount{font-size:13px;font-weight:700;color:var(--accent-light);flex:0 0 auto;font-variant-numeric:tabular-nums;}
-  .today-prog .bar{flex:1 1 auto;margin:0;}
-
-  /* Checklist rows */
   .checks{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
   .check{display:flex;gap:13px;align-items:flex-start;padding:13px 14px;min-height:48px;cursor:pointer;border-top:1px solid var(--border);}
   .check:first-child{border-top:none;}
@@ -133,16 +91,49 @@
   .check .ct{flex:1 1 auto;padding-top:1px;font-size:15px;}
   .check .ct .t-time{color:var(--accent-light);font-weight:700;}
   .check input:checked ~ .ct{color:var(--muted-2);text-decoration:line-through;text-decoration-color:var(--border-strong);}
-  .checks.skip{border-style:dashed;border-color:var(--border-strong);background:transparent;}
-  .checks.skip .check .ct{color:var(--muted);}
-  .pill{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border-strong);border-radius:6px;padding:2px 7px;vertical-align:middle;margin-left:2px;}
 
-  /* Cheat sheet */
   code{background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:13px;color:#d7e7e4;word-break:break-word;}
   .card.cheat p{font-size:14.5px;line-height:1.6;}
   .k{color:var(--accent-light);font-weight:700;}
 
-  /* ---------- Sources ---------- */
+  /* Design steps */
+  .step{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:13px 15px 13px 15px;margin:0 0 11px;position:relative;}
+  .step-h{display:flex;align-items:center;gap:10px;margin:0 0 8px;}
+  .step-n{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent-light);font-weight:800;font-size:14px;display:grid;place-items:center;}
+  .step-t{font-size:15.5px;font-weight:750;}
+  .step ul{margin:0;padding-left:19px;}
+  .step li{font-size:14px;line-height:1.5;margin:0 0 5px;}
+  .chiprow{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 2px;}
+  .chip{font-size:11px;font-weight:700;color:var(--accent-light);background:var(--accent-dim);border:1px solid var(--accent);border-radius:6px;padding:2px 8px;}
+
+  /* Q&A */
+  .qa .q{font-weight:700;color:var(--text);margin:0 0 6px;font-size:15px;}
+  .qa .q::before{content:"Q  ";color:var(--accent-light);font-weight:800;}
+  .qa .a{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55;}
+  .qa .a .stop{color:var(--accent-light);font-weight:600;}
+  .qa ul{margin:4px 0 0;padding-left:18px;}
+  .qa li{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 5px;}
+  .qa li b{color:var(--text);}
+
+  .pitch{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--radius);padding:16px 17px;margin:0 0 16px;font-size:15.5px;line-height:1.62;}
+  .pitch .q{color:var(--accent-light);font-weight:700;}
+  .story{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin:0 0 10px;display:flex;gap:12px;}
+  .story .n{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent-light);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .story .body{flex:1 1 auto;min-width:0;}
+  .story .body .st{font-size:15px;line-height:1.45;}
+  .tag{display:inline-block;margin-top:7px;font-size:11.5px;font-weight:600;color:var(--accent-light);background:var(--accent-dim);border:1px solid var(--accent);border-radius:6px;padding:2px 8px;}
+
+  .facts{margin:0;padding:0;list-style:none;}
+  .facts li{padding:9px 0;border-top:1px solid var(--border);font-size:14.5px;line-height:1.5;}
+  .facts li:first-child{border-top:none;}
+  .facts .lbl{color:var(--accent-light);font-weight:700;display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;}
+
+  .ask{margin:0;padding:0;list-style:none;counter-reset:q;}
+  .ask li{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:13px 14px 13px 46px;margin:0 0 10px;position:relative;font-size:15px;line-height:1.45;}
+  .ask li::before{counter-increment:q;content:counter(q);position:absolute;left:13px;top:12px;width:23px;height:23px;border-radius:50%;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent-light);font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;}
+  .ask li .why{display:block;color:var(--muted-2);font-size:12.5px;margin-top:3px;}
+
+  /* Sources */
   .card.src{padding:0;overflow:hidden;}
   .src-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid var(--border);background:var(--surface-2);}
   .src-head h3{margin:0;color:var(--text);text-transform:none;font-size:15.5px;letter-spacing:0;}
@@ -157,45 +148,15 @@
   .lk-ic{flex:0 0 auto;width:28px;height:28px;display:grid;place-items:center;font-size:15px;background:var(--bg);border:1px solid var(--border);border-radius:8px;}
   .lk-tx{flex:1 1 auto;font-size:14px;line-height:1.35;min-width:0;}
   .lk-tx b{font-weight:700;color:var(--accent-light);}
-  .lk-tx .lk-note{color:var(--muted);}
   .lk-ar{flex:0 0 auto;color:var(--muted-2);font-size:15px;}
   .lk.play .lk-ic{background:var(--gold-dim);border-color:var(--gold);}
   .lk.play .lk-tx b{color:var(--gold);}
 
-  /* Pitch */
-  .pitch{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--radius);padding:16px 17px;margin:0 0 16px;font-size:15.5px;line-height:1.62;}
-  .pitch .q{color:var(--accent-light);font-weight:700;}
-
-  /* Stories */
-  .story{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin:0 0 10px;display:flex;gap:12px;}
-  .story .n{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent-light);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px;}
-  .story .body{flex:1 1 auto;min-width:0;}
-  .story .body .st{font-size:15px;line-height:1.45;}
-  .tag{display:inline-block;margin-top:7px;font-size:11.5px;font-weight:600;color:var(--accent-light);background:var(--accent-dim);border:1px solid var(--accent);border-radius:6px;padding:2px 8px;}
-
-  /* Q&A */
-  .qa .q{font-weight:700;color:var(--text);margin:0 0 5px;font-size:15px;}
-  .qa .a{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55;}
-  .qa .a .stop{color:var(--accent-light);font-weight:600;}
-
-  /* Company */
-  .facts{margin:0;padding:0;list-style:none;}
-  .facts li{padding:9px 0;border-top:1px solid var(--border);font-size:14.5px;line-height:1.5;}
-  .facts li:first-child{border-top:none;}
-  .facts .lbl{color:var(--accent-light);font-weight:700;display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;}
-
-  /* Questions */
-  .ask{margin:0;padding:0;list-style:none;counter-reset:q;}
-  .ask li{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:13px 14px 13px 46px;margin:0 0 10px;position:relative;font-size:15px;line-height:1.45;}
-  .ask li::before{counter-increment:q;content:counter(q);position:absolute;left:13px;top:12px;width:23px;height:23px;border-radius:50%;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent-light);font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;}
-
-  /* Footer */
   footer{max-width:var(--maxw);margin:8px auto 0;padding:22px 16px 10px;text-align:center;border-top:1px solid var(--border);}
   #reset-all{appearance:none;background:transparent;border:1px solid var(--border-strong);color:var(--muted);font:inherit;font-size:12.5px;padding:7px 14px;border-radius:8px;cursor:pointer;}
   #reset-all:hover{color:var(--text);border-color:var(--muted-2);}
   .foot-note{color:var(--muted-2);font-size:11.5px;margin:12px 0 0;}
 
-  /* FX: confetti + toast */
   #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;}
   .toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--surface-2);border:1px solid var(--border-strong);color:var(--text);padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;z-index:70;opacity:0;transition:opacity .25s,transform .25s;box-shadow:0 8px 30px -8px #000;text-align:center;pointer-events:none;max-width:86vw;}
   .toast.show{opacity:1;transform:translate(-50%,0);}
@@ -210,250 +171,368 @@
   <div class="topbar">
     <div class="cd">
       <div class="cd-left">
-        <div class="cd-eyebrow">Interview in</div>
+        <div class="cd-eyebrow">EM round in</div>
         <div id="cd-num" aria-live="polite">--h --m --s</div>
-        <div class="cd-sub"><b>TEAL India</b> · Data Engineer · Thu 24 Jul, 3:00 PM IST</div>
+        <div class="cd-sub"><b>TEAL India</b> · Eng-Manager technical round · Wed 29 Jul, 12:00 PM IST</div>
       </div>
-      <button class="ring" id="ring" type="button" aria-label="Interview readiness — open checklist">
+      <button class="ring" id="ring" type="button" aria-label="Readiness — open plan">
         <span class="ring-txt"><span class="ring-pct" id="ringPct">0%</span><span class="ring-lbl">ready</span></span>
       </button>
     </div>
     <nav class="tabs" role="tablist" aria-label="Sections">
-      <button class="tab" data-tab="today"   role="tab">🎯 Today</button>
-      <button class="tab" data-tab="check"   role="tab">✅ Checklist</button>
+      <button class="tab" data-tab="plan"    role="tab">🎯 Plan</button>
+      <button class="tab" data-tab="nail"    role="tab">✅ Nail These</button>
+      <button class="tab" data-tab="em"      role="tab">🧭 EM Round</button>
+      <button class="tab" data-tab="design"  role="tab">🏛️ Design</button>
+      <button class="tab" data-tab="code"    role="tab">💻 Code &amp; DSA</button>
+      <button class="tab" data-tab="stories" role="tab">🎤 Stories</button>
       <button class="tab" data-tab="cheat"   role="tab">⚡ Cheat Sheet</button>
       <button class="tab" data-tab="sources" role="tab">🎓 Sources</button>
-      <button class="tab" data-tab="stories" role="tab">🎤 Stories</button>
-      <button class="tab" data-tab="resume"  role="tab">🛡️ Resume Q&amp;A</button>
       <button class="tab" data-tab="company" role="tab">🏢 Company</button>
-      <button class="tab" data-tab="ask"     role="tab">❓ Questions</button>
+      <button class="tab" data-tab="ask"     role="tab">❓ Ask Them</button>
     </nav>
   </div>
 
   <main>
 
-    <!-- ===================== TODAY ===================== -->
-    <section class="section" data-tab="today" role="tabpanel">
-      <h2 class="section-title">Right Now — Wed 23 Jul</h2>
-      <p class="section-sub">Remaining blocks today. Tick them off to earn XP.</p>
-      <div class="today-prog">
-        <span id="todayCount">0/6 done</span>
-        <div class="bar"><i id="todayBar"></i></div>
-      </div>
-      <div class="checks">
-        <label class="check"><input type="checkbox" id="t1" data-group="today">
-          <span class="ct"><span class="t-time">14:00–15:15</span> — Concurrency &amp; ops: GIL basics; threads/asyncio for I/O-bound work (scraping) vs multiprocessing for CPU-bound (OCR/parsing); logging over print</span></label>
-        <label class="check"><input type="checkbox" id="t2" data-group="today">
-          <span class="ct"><span class="t-time">15:30–17:00</span> — Rehearse all 8 STAR stories aloud (see <b>Stories</b>)</span></label>
-        <label class="check"><input type="checkbox" id="t3" data-group="today">
-          <span class="ct"><span class="t-time">17:15–18:30</span> — Mock interview #2 (self-recorded), 45 min mixed coding+behavioral+resume, then 30 min review</span></label>
-        <label class="check"><input type="checkbox" id="t4" data-group="today">
-          <span class="ct"><span class="t-time">18:45–19:45</span> — Closed-book mixed review, log every miss</span></label>
-        <label class="check"><input type="checkbox" id="t5" data-group="today">
-          <span class="ct"><span class="t-time">19:45–20:30</span> — Full resume walkthrough rehearsal (2–3 min), finalize questions to ask (see <b>Questions</b>)</span></label>
-        <label class="check"><input type="checkbox" id="t6" data-group="today">
-          <span class="ct"><span class="t-time">20:30+</span> — TAPER: light flashcard skim only, no new material, logistics, sleep by 22:30</span></label>
-      </div>
-    </section>
-
-    <!-- ===================== CHECKLIST ===================== -->
-    <section class="section" data-tab="check" role="tabpanel">
-      <h2 class="section-title">Last-24-Hours Checklist</h2>
-      <p class="section-sub">Every check fills your readiness. Complete a group to unlock its badge.</p>
+    <!-- ===================== PLAN ===================== -->
+    <section class="section" data-tab="plan" role="tabpanel">
+      <h2 class="section-title">Game Plan</h2>
+      <p class="section-sub">Sleep by 12, wake at 8, round at 12. Calm and structured beats crammed.</p>
 
       <div class="status">
         <div class="status-top">
-          <div>
-            <div class="level" id="levelName">Warming Up</div>
-            <div class="xp" id="xpText">0 / 360 XP</div>
-          </div>
+          <div><div class="level" id="levelName">Warming Up</div><div class="xp" id="xpText">0 XP</div></div>
           <div class="pct-big" id="pctBig">0%</div>
         </div>
         <div class="bar"><i id="xpBar"></i></div>
         <div class="badges" id="badges">
-          <span class="badge" data-badge="b_today"><i>🔥</i>Today Crushed</span>
-          <span class="badge" data-badge="b_revise"><i>📚</i>Revision Master</span>
-          <span class="badge" data-badge="b_skip"><i>🧭</i>Focus Locked</span>
-          <span class="badge" data-badge="b_logi"><i>🎒</i>Logistics Set</span>
-          <span class="badge" data-badge="b_sleep"><i>😴</i>Well Rested</span>
+          <span class="badge" data-badge="b_night"><i>🌙</i>Night Prep Done</span>
+          <span class="badge" data-badge="b_morn"><i>☀️</i>Morning Ready</span>
+          <span class="badge" data-badge="b_reh"><i>🎤</i>Rehearsed</span>
+          <span class="badge" data-badge="b_code"><i>💻</i>Fingers Warm</span>
+          <span class="badge" data-badge="b_logi"><i>🎒</i>Set Up</span>
           <span class="badge" data-badge="b_read"><i>🎓</i>Well-Read</span>
-          <span class="badge" data-badge="b_ready"><i>🏆</i>Interview Ready</span>
+          <span class="badge" data-badge="b_ready"><i>🏆</i>Manager Ready</span>
         </div>
       </div>
 
-      <div class="glabel"><span class="glabel-t">Revise only<span class="glabel-s">closed book · ~90 min tonight</span></span><span class="gcount" data-count="revise">0/7</span></div>
-      <div class="gbar"><i data-bar="revise"></i></div>
+      <div class="glabel"><span class="glabel-t">Tonight<span class="glabel-s">28 Jul · keep it light, sleep wins</span></span><span class="gcount" data-count="tonight">0/7</span></div>
+      <div class="gbar"><i data-bar="tonight"></i></div>
       <div class="checks">
-        <label class="check"><input type="checkbox" id="rv1" data-group="revise"><span class="ct">Error-log flashcards — every card missed, until clean</span></label>
-        <label class="check"><input type="checkbox" id="rv2" data-group="revise"><span class="ct">HTTP: status families; 401 vs 403; 429 + Retry-After; JWT vs session one-liner</span></label>
-        <label class="check"><input type="checkbox" id="rv3" data-group="revise"><span class="ct">SQL: RANK-per-partition template + running-total template, from memory</span></label>
-        <label class="check"><input type="checkbox" id="rv4" data-group="revise"><span class="ct">Regex: greedy vs lazy, lookahead/lookbehind, one currency pattern, one date pattern</span></label>
-        <label class="check"><input type="checkbox" id="rv5" data-group="revise"><span class="ct">One-liners: RabbitMQ vs Kafka; inverted index + analyzers</span></label>
-        <label class="check"><input type="checkbox" id="rv6" data-group="revise"><span class="ct">8 STAR story titles (not full rewrite) + 90-second intro, spoken once</span></label>
-        <label class="check"><input type="checkbox" id="rv7" data-group="revise"><span class="ct">TEAL domain skim (see <b>Company</b>)</span></label>
+        <label class="check"><input type="checkbox" id="tn1" data-group="tonight"><span class="ct"><span class="t-time">20:45–21:25</span> — System design out loud: derive the TEAL land-records pipeline end to end (see <b>Design</b>)</span></label>
+        <label class="check"><input type="checkbox" id="tn2" data-group="tonight"><span class="ct"><span class="t-time">21:25–22:05</span> — Project deep-dives: OCR pipeline + Automation Limit Zero + hardest bug — architecture, decisions, tradeoffs, "what I'd change" (see <b>Stories</b>)</span></label>
+        <label class="check"><input type="checkbox" id="tn3" data-group="tonight"><span class="ct"><span class="t-time">22:05–22:40</span> — Coding warm-up: 2 easy pattern problems (hashmap + string/two-pointer), think aloud &amp; state complexity — no new hard topics (see <b>Code &amp; DSA</b>)</span></label>
+        <label class="check"><input type="checkbox" id="tn4" data-group="tonight"><span class="ct"><span class="t-time">22:40–23:10</span> — Behavioral top 5 aloud: why TEAL, a disagreement, an owned failure, ambiguity, learn-fast (see <b>EM Round</b>)</span></label>
+        <label class="check"><input type="checkbox" id="tn5" data-group="tonight"><span class="ct"><span class="t-time">23:10–23:30</span> — Write down 6 questions for the manager (see <b>Ask Them</b>)</span></label>
+        <label class="check"><input type="checkbox" id="tn6" data-group="tonight"><span class="ct"><span class="t-time">23:30–23:45</span> — Light skim of shaky one-liners + DSA patterns only — no new material</span></label>
+        <label class="check"><input type="checkbox" id="tn7" data-group="tonight"><span class="ct"><span class="t-time">23:45–00:00</span> — Wind down, screens off, sleep by 12</span></label>
       </div>
 
-      <div class="glabel"><span class="glabel-t">Do NOT study <span class="pill">Skip</span><span class="glabel-s">acknowledge &amp; move on</span></span><span class="gcount" data-count="skip">0/3</span></div>
-      <div class="gbar"><i data-bar="skip"></i></div>
-      <div class="checks skip">
-        <label class="check"><input type="checkbox" id="dn1" data-group="skip"><span class="ct">New DSA topics: DP, advanced graphs, tries</span></label>
-        <label class="check"><input type="checkbox" id="dn2" data-group="skip"><span class="ct">Anything never touched before: Kafka internals, Grafana config, Scrapy code</span></label>
-        <label class="check"><input type="checkbox" id="dn3" data-group="skip"><span class="ct">Long tutorials/videos, hard new problems</span></label>
+      <div class="glabel"><span class="glabel-t">Tomorrow morning<span class="glabel-s">29 Jul · 8am–12pm</span></span><span class="gcount" data-count="morning">0/7</span></div>
+      <div class="gbar"><i data-bar="morning"></i></div>
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="mo1" data-group="morning"><span class="ct"><span class="t-time">08:00–08:40</span> — Wake, breakfast, coffee, shower — no studying yet</span></label>
+        <label class="check"><input type="checkbox" id="mo2" data-group="morning"><span class="ct"><span class="t-time">08:40–09:20</span> — System design aloud once more, calm and structured</span></label>
+        <label class="check"><input type="checkbox" id="mo3" data-group="morning"><span class="ct"><span class="t-time">09:20–10:00</span> — Coding warm-up: 2–3 problems to get sharp (parsing / hashmap / two-pointer) — think aloud, test, state complexity (see <b>Code &amp; DSA</b>)</span></label>
+        <label class="check"><input type="checkbox" id="mo4" data-group="morning"><span class="ct"><span class="t-time">10:00–10:35</span> — Project deep-dive + one behavioral aloud (record yourself if you can)</span></label>
+        <label class="check"><input type="checkbox" id="mo5" data-group="morning"><span class="ct"><span class="t-time">10:35–11:05</span> — Polish "why TEAL" + 90-sec intro + your questions for the manager</span></label>
+        <label class="check"><input type="checkbox" id="mo6" data-group="morning"><span class="ct"><span class="t-time">11:05–11:35</span> — Logistics: if remote, test cam/mic/screenshare/editor; quiet room; resume open; devices charged</span></label>
+        <label class="check"><input type="checkbox" id="mo7" data-group="morning"><span class="ct"><span class="t-time">11:35–12:00</span> — Taper: light skim, breathing, join 10 min early</span></label>
+      </div>
+    </section>
+
+    <!-- ===================== NAIL THESE ===================== -->
+    <section class="section" data-tab="nail" role="tabpanel">
+      <h2 class="section-title">Nail These</h2>
+      <p class="section-sub">The few things that decide the round. Complete a group to unlock its badge.</p>
+
+      <div class="glabel"><span class="glabel-t">Rehearse until smooth</span><span class="gcount" data-count="rehearse">0/7</span></div>
+      <div class="gbar"><i data-bar="rehearse"></i></div>
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="rh1" data-group="rehearse"><span class="ct">System design in ~5 min: <b>clarify → architecture → challenges → tradeoffs</b> for the TEAL pipeline</span></label>
+        <label class="check"><input type="checkbox" id="rh2" data-group="rehearse"><span class="ct">OCR pipeline deep-dive: bottlenecks, why each choice, what you'd do differently</span></label>
+        <label class="check"><input type="checkbox" id="rh3" data-group="rehearse"><span class="ct">Automation Limit Zero: the decision, and how you'd frame the cost/latency it saved</span></label>
+        <label class="check"><input type="checkbox" id="rh4" data-group="rehearse"><span class="ct">Live-code out loud: one hashmap problem + one two-pointer/string problem, stating time/space (see <b>Code &amp; DSA</b>)</span></label>
+        <label class="check"><input type="checkbox" id="rh5" data-group="rehearse"><span class="ct">90-second intro + "why TEAL / why this domain" — tight and spoken</span></label>
+        <label class="check"><input type="checkbox" id="rh6" data-group="rehearse"><span class="ct">5 STAR stories ready: disagreement, owned failure, ambiguity, ownership, learn-fast</span></label>
+        <label class="check"><input type="checkbox" id="rh7" data-group="rehearse"><span class="ct">6 questions for the manager, written where you can see them</span></label>
       </div>
 
-      <div class="glabel"><span class="glabel-t">Logistics<span class="glabel-s">tonight</span></span><span class="gcount" data-count="logistics">0/6</span></div>
+      <div class="glabel"><span class="glabel-t">Logistics<span class="glabel-s">before 12:00</span></span><span class="gcount" data-count="logistics">0/6</span></div>
       <div class="gbar"><i data-bar="logistics"></i></div>
       <div class="checks">
-        <label class="check"><input type="checkbox" id="lg1" data-group="logistics"><span class="ct">Confirm with recruiter: format, exact time, interviewer name(s), round type</span></label>
-        <label class="check"><input type="checkbox" id="lg2" data-group="logistics"><span class="ct">If in-person: office is Bengaluru Indiranagar — traffic buffer, arrive 15 min early</span></label>
-        <label class="check"><input type="checkbox" id="lg3" data-group="logistics"><span class="ct">If remote: test camera/mic/internet/editor, quiet room, charged laptop + phone hotspot backup, join 5 min early</span></label>
-        <label class="check"><input type="checkbox" id="lg4" data-group="logistics"><span class="ct">Two printed resume copies or resume open in a tab</span></label>
-        <label class="check"><input type="checkbox" id="lg5" data-group="logistics"><span class="ct">Pen + paper, water</span></label>
-        <label class="check"><input type="checkbox" id="lg6" data-group="logistics"><span class="ct">Questions written down, phone on silent</span></label>
+        <label class="check"><input type="checkbox" id="lg1" data-group="logistics"><span class="ct">Confirm round: remote or in-person, link/location, exact time (12:00 PM IST), interviewer name</span></label>
+        <label class="check"><input type="checkbox" id="lg2" data-group="logistics"><span class="ct">If remote: test camera/mic/internet/screenshare/editor, quiet room, charged laptop + phone hotspot backup, join 10 min early</span></label>
+        <label class="check"><input type="checkbox" id="lg3" data-group="logistics"><span class="ct">If in-person: Indiranagar office — traffic buffer, arrive 15 min early, 2 printed resume copies</span></label>
+        <label class="check"><input type="checkbox" id="lg4" data-group="logistics"><span class="ct">Resume open in a tab; pen + paper; water</span></label>
+        <label class="check"><input type="checkbox" id="lg5" data-group="logistics"><span class="ct">Phone on silent; notifications off on laptop</span></label>
+        <label class="check"><input type="checkbox" id="lg6" data-group="logistics"><span class="ct">Questions for the manager visible; 90-sec intro fresh in mind</span></label>
+      </div>
+    </section>
+
+    <!-- ===================== EM ROUND ===================== -->
+    <section class="section" data-tab="em" role="tabpanel">
+      <h2 class="section-title">EM Round Playbook</h2>
+      <p class="section-sub">A manager round is technical — expect some <b>live coding + light DSA</b> (see <b>Code &amp; DSA</b>) — but it's really about judgment, ownership, and whether they want you on the team.</p>
+
+      <div class="card"><h3>What the manager is really evaluating</h3>
+        <ul>
+          <li><b>Judgment</b> — do you reason about tradeoffs, reliability, cost, and scale, not just "does it run"?</li>
+          <li><b>Ownership</b> — do you own outcomes and decisions (and their downsides), or deflect?</li>
+          <li><b>Communication</b> — can you structure a messy problem and think aloud clearly?</li>
+          <li><b>Coachability</b> — honest about gaps, takes feedback, adapts. No overclaiming.</li>
+          <li><b>Fit</b> — startup bias to ship, comfort with ambiguity, genuinely into the domain.</li>
+        </ul>
       </div>
 
-      <div class="glabel"><span class="glabel-t">Sleep &amp; day-of<span class="glabel-s">24 Jul</span></span><span class="gcount" data-count="sleep">0/6</span></div>
-      <div class="gbar"><i data-bar="sleep"></i></div>
+      <div class="card"><h3>6 moves to win the room</h3>
+        <ol>
+          <li><b>Lead with structure.</b> Design → <i>clarify, architecture, challenges, tradeoffs.</i> Behavioral → <i>STAR.</i></li>
+          <li><b>Clarify before you answer.</b> Ask 2–3 scoping questions on any design prompt — it signals seniority.</li>
+          <li><b>Own the tradeoff.</b> Every decision cost something; name what and why. Add "what I'd do differently."</li>
+          <li><b>Tie it to TEAL.</b> Frame answers around their real problem — 900+ scanned, multilingual land-record sources.</li>
+          <li><b>Be honest about gaps.</b> "Haven't run Solr in prod — here's how I'd approach it." Coachability beats bluffing.</li>
+          <li><b>Show you ship on a small team.</b> Prioritize, scope the 80%, fast-follow the rest. Calm, warm, concise.</li>
+        </ol>
+      </div>
+
+      <p class="lead">Project deep-dive — they will go deep</p>
+      <div class="card qa"><p class="q">Walk me through your OCR pipeline end to end. Where were the bottlenecks?</p>
+        <ul>
+          <li>Scanned pharmacy-preauth docs, ~10–20k requests/week → preprocess → OCR (Tesseract/pytesseract) → regex + rule-based parsers → field extraction → ICD-10 validation → fraud-scoring → structured output/reporting.</li>
+          <li>Bottleneck: OCR + AI compute on <b>every</b> request — cost and latency.</li>
+          <li>Biggest lever: <b>Automation Limit Zero</b> — route eligible requests to a metadata path that skips OCR/AI entirely.</li>
+          <li>What I'd change: tighter confidence thresholds + automated regression tests on extraction accuracy.</li>
+        </ul>
+      </div>
+      <div class="card qa"><p class="q">Why design Automation Limit Zero that way? How would you measure the win?</p>
+        <ul>
+          <li>Insight: not every request needs heavy compute — some are decidable from metadata alone.</li>
+          <li>Cheap path first; reserve OCR/AI for what actually needs it. Cache OCR by document hash.</li>
+          <li>Measure: share of volume routed to the cheap path × per-doc compute cost + latency saved. Say <b>"roughly, based on observed volume"</b> for any estimate — know the source of every number.</li>
+        </ul>
+      </div>
+      <div class="card qa"><p class="q">Hardest bug / production issue under pressure?</p>
+        <p class="a">STAR it: symptom → hypothesis → isolate (logs/metrics, binary-search the pipeline) → fix → the prevention you added so it can't recur. Show calm and method, not heroics.</p>
+      </div>
+      <div class="card qa"><p class="q">How did you ensure data quality and accuracy?</p>
+        <ul><li>Validation rules (ICD-10, formats), confidence scoring, human-in-the-loop for low confidence, and reviewing misses to refine rules. For TEAL: golden datasets + monitoring precision/recall over time.</li></ul>
+      </div>
+
+      <p class="lead">System design — TEAL-flavored (full answer in Design tab)</p>
+      <div class="card qa">
+        <p class="q">How would you handle a government source changing its layout overnight?</p>
+        <ul><li>Per-source adapters isolated so one break can't cascade; <b>drift detection</b> (extraction validity/volume drops → alert); source-health dashboard in Grafana; failed docs to a DLQ for replay after the adapter fix. Graceful degradation, not a full-pipeline stall.</li></ul>
+        <p class="q" style="margin-top:12px">Make OCR reliable on bad scans?</p>
+        <ul><li>Preprocess (deskew, denoise, binarize via OpenCV) → language ID → OCR per language → confidence threshold → low-confidence to human review. Keep raw artifacts in S3 so everything is replayable.</li></ul>
+        <p class="q" style="margin-top:12px">Scale it 10×? Where's the cost?</p>
+        <ul><li>Cost is OCR/parse compute. Horizontal CPU workers behind RabbitMQ with backpressure; skip-heavy-compute wherever metadata/cache suffices (Automation Limit Zero again); partition work by source; autoscale for bursts.</li></ul>
+      </div>
+
+      <p class="lead">Technical judgment / ops</p>
+      <div class="card qa"><p class="q">Threads vs processes vs async here?</p>
+        <p class="a">Scraping is I/O-bound → asyncio/threads. OCR/parsing is CPU-bound and GIL-bound → multiprocessing. Decouple the two stages with a queue so each scales independently.</p></div>
+      <div class="card qa"><p class="q">RabbitMQ vs Kafka for this pipeline?</p>
+        <p class="a"><b>RabbitMQ</b> (what TEAL uses): task queue — one message to one consumer, ack + delete, DLQ for poison docs. Fits per-document work distribution. <b>Kafka</b> if we needed a replayable event log or multiple consumer groups reading the same stream. For a scraping work queue I'd use RabbitMQ and keep raw artifacts in S3 for replay, rather than lean on Kafka retention.</p></div>
+      <div class="card qa"><p class="q">A document keeps failing — what happens to it?</p>
+        <p class="a">Retry with backoff a bounded number of times, then route to a dead-letter queue with the error + raw artifact, alert if DLQ grows, and triage/replay after a fix. Idempotent stages keyed by doc hash so replays are safe.</p></div>
+
+      <p class="lead">Behavioral &amp; leadership</p>
+      <div class="card qa"><p class="q">A time you disagreed with someone technical — how did it resolve?</p>
+        <p class="a">STAR. Argue with data, stay respectful, and commit fully once a call is made — even if it wasn't your pick. Story #8 (first approach was wrong, changed it) works well here.</p></div>
+      <div class="card qa"><p class="q">A failure you owned?</p>
+        <p class="a">STAR, real, no blame. What broke, your part in it, what you learned, and the guardrail you added. Ownership is the whole point.</p></div>
+      <div class="card qa"><p class="q">Everything's on fire on a small team — how do you prioritize?</p>
+        <p class="a">Triage by impact × effort; stop the bleeding first; communicate the tradeoff you're making; timebox; escalate early. Startup instinct: ship the 80% that unblocks now, fast-follow the rest.</p></div>
+      <div class="card qa"><p class="q">Ambiguous requirements?</p>
+        <p class="a">The drug-interaction story: unclear spec, built against a 1,921-drug master list, shipped something testable, iterated with feedback. Reduce ambiguity by shipping a concrete v1 and learning from it.</p></div>
+      <div class="card qa"><p class="q">Why TEAL? Why this domain?</p>
+        <p class="a">"It's the exact problem I've done for a year — messy scanned documents into structured, reliable data — but at much larger, mission-critical scale: land records as financial infrastructure, 'CIBIL for property.' I want to grow my ingestion breadth while leaning on my transformation depth, on a small team where I own real problems."</p></div>
+
+      <p class="lead">Resume gaps — crisp answers</p>
+      <div class="card qa"><p class="q">JD wants 2–5 years, I have ~1</p><p class="a">A year of production ownership at two startups — tens of thousands of weekly requests, real integrations, real debugging. I ramp fast. <span class="stop">[stop talking]</span></p></div>
+      <div class="card qa"><p class="q">You're AI, this is data engineering</p><p class="a">The system around a model is the same job — ingestion, parsing, APIs, reliability. Most of my Vidal work was the pipeline, not the model.</p></div>
+      <div class="card qa"><p class="q">No hands-on RabbitMQ / Solr</p><p class="a">Haven't run them in production. I understand the model, and I've built equivalent reliability logic by hand. I learn tools fastest by shipping with them.</p></div>
+      <div class="card qa"><p class="q">Scraping lighter than parsing</p><p class="a">True. My depth is transformation — OCR, regex, validation. Ingestion is what I want to grow into.</p></div>
+      <div class="card qa"><p class="q">Availability / joining</p><p class="a">Fixed-term Vidal internship concluded — immediate joiner. Confirm graduation and full-time availability clearly, no ambiguity.</p></div>
+      <div class="card qa"><p class="q">Are the numbers real?</p><p class="a">Know the source of every figure. Say "roughly, based on observed volume" if it's an estimate, not a dashboard metric.</p></div>
+    </section>
+
+    <!-- ===================== DESIGN ===================== -->
+    <section class="section" data-tab="design" role="tabpanel">
+      <h2 class="section-title">System Design — TEAL Pipeline</h2>
+      <p class="section-sub">The one they're most likely to probe: "How would you build what we build?" Walk it in this order.</p>
+
+      <div class="step"><div class="step-h"><div class="step-n">1</div><div class="step-t">Clarify first (don't skip)</div></div>
+        <ul>
+          <li><b>Scale:</b> how many sources/docs per day? (900+ sources; assume tens of thousands of docs/day.)</li>
+          <li><b>Latency:</b> mostly batch/near-real-time ingestion, with on-demand report lookups?</li>
+          <li><b>Freshness:</b> how often does each source update — per-source poll cadence?</li>
+          <li><b>Accuracy:</b> legal/financial use → high precision, confidence scores, human review for low confidence.</li>
+          <li><b>Languages:</b> English + regional Indian languages; transliteration for name matching.</li>
+          <li><b>Output:</b> structured records (parties, parcels/survey no, area, transactions, encumbrances) → searchable + linkable across sources.</li>
+        </ul>
+      </div>
+
+      <div class="step"><div class="step-h"><div class="step-n">2</div><div class="step-t">High-level architecture</div></div>
+        <ul>
+          <li><b>Source registry + scheduler:</b> config-driven adapter per source; scheduler enqueues scrape jobs at each source's cadence; politeness (rate limits, proxies, retries).</li>
+          <li><b>Scrapers (I/O-bound → async/threads):</b> pull pages/PDFs; store raw artifact in <b>S3</b>; publish a job message.</li>
+          <li><b>Queue = RabbitMQ:</b> decouples stages, one doc → one consumer, ack + delete, <b>DLQ</b> for poison docs.</li>
+          <li><b>Route / dedupe:</b> native PDF (has text layer) vs scanned image? Already have this record (hash/key)? <b>Skip heavy compute when metadata suffices</b> (Automation Limit Zero).</li>
+          <li><b>Parse/extract (CPU-bound → multiprocessing):</b> native → PyMuPDF/pdfplumber; scanned → OpenCV preprocess → Tesseract OCR per language → regex + rule-based field extraction → validation + confidence score.</li>
+          <li><b>Human-in-the-loop:</b> low-confidence → review queue → corrections feed back into rules.</li>
+          <li><b>Storage:</b> raw → S3 (immutable, replayable); structured → <b>Postgres</b> (normalized); search → <b>Solr</b> (inverted index, per-language analyzers, fuzzy name match); entity-linking to unify a property/person across sources.</li>
+          <li><b>API + reports:</b> serve title / due-diligence reports to clients (HDFC, Kotak, ICICI…).</li>
+          <li><b>Observability:</b> <b>Grafana</b> — per-source success rate, OCR confidence distribution, queue depth, DLQ size, latency; alert on drift.</li>
+        </ul>
+      </div>
+
+      <div class="step"><div class="step-h"><div class="step-n">3</div><div class="step-t">Hard parts &amp; how you handle them</div></div>
+        <ul>
+          <li><b>Source fragility:</b> govt sites change constantly → isolated adapters + drift detection + per-source health + fast fixes; one break never cascades.</li>
+          <li><b>Bad scans:</b> preprocessing, per-language OCR, confidence thresholds, human fallback.</li>
+          <li><b>Multilingual:</b> language ID → right OCR + analyzer; transliteration for cross-language matching.</li>
+          <li><b>Cost/latency:</b> cheap path first, cache OCR by doc hash, tier the processing.</li>
+          <li><b>Reliability:</b> idempotent stages keyed by doc hash; at-least-once + dedupe; replay from S3.</li>
+          <li><b>Data quality:</b> validation rules, golden datasets, confidence scoring, precision/recall monitoring over time.</li>
+        </ul>
+        <div class="chiprow"><span class="chip">Python</span><span class="chip">RabbitMQ</span><span class="chip">Postgres</span><span class="chip">Solr</span><span class="chip">Tesseract</span><span class="chip">S3 / AWS</span><span class="chip">Grafana</span></div>
+      </div>
+
+      <div class="step"><div class="step-h"><div class="step-n">4</div><div class="step-t">Tradeoffs to say out loud</div></div>
+        <ul>
+          <li><b>Tesseract vs cloud OCR:</b> self-host cost/control vs accuracy on hard scans — tier it (cheap first, escalate hard cases).</li>
+          <li><b>Rules vs ML extraction:</b> rules are interpretable and fast to ship; ML scales to variety — hybrid, start with rules.</li>
+          <li><b>Precision vs recall vs cost:</b> legal use favors precision + human review.</li>
+          <li><b>Batch vs real-time:</b> batch for ingestion, on-demand for report lookups.</li>
+        </ul>
+      </div>
+
+      <div class="card"><h3>Go deeper (optional)</h3>
+        <div class="links">
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://github.com/donnemartin/system-design-primer"><span class="lk-ic">📄</span><span class="lk-tx"><b>System Design Primer</b> — free, canonical GitHub guide</span><span class="lk-ar">↗</span></a>
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.rabbitmq.com/tutorials/amqp-concepts"><span class="lk-ic">📄</span><span class="lk-tx"><b>RabbitMQ</b> — AMQP concepts (queues, exchanges, DLQ)</span><span class="lk-ar">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CODE & DSA ===================== -->
+    <section class="section" data-tab="code" role="tabpanel">
+      <h2 class="section-title">Code &amp; DSA</h2>
+      <p class="section-sub">Practical Python + <b>light</b> DSA. They watch <i>how</i> you code as much as the answer. Don't grind new hard topics tonight.</p>
+
+      <div class="card"><h3>How to code live (the method)</h3>
+        <ol>
+          <li><b>Clarify</b> — restate the problem, ask about input size, types, duplicates, empty/edge cases.</li>
+          <li><b>Examples</b> — walk one normal + one edge case by hand before coding.</li>
+          <li><b>Brute force first</b> — say the naive approach + its complexity, then optimize. Don't stall for the perfect answer.</li>
+          <li><b>Think aloud</b> — narrate the plan; name the pattern ("this is a sliding window").</li>
+          <li><b>Code clean</b> — good names, small helpers, no premature cleverness.</li>
+          <li><b>Test it</b> — run your example, check edge cases, fix out loud.</li>
+          <li><b>State complexity</b> — time &amp; space, unprompted. If stuck: narrate and simplify.</li>
+        </ol>
+      </div>
+
+      <div class="card"><h3>Highest-ROI patterns</h3>
+        <ul>
+          <li><b>Hash map / set</b> — counting, dedupe, O(1) lookups. "Seen it? how many?" → <code>Counter</code>, <code>defaultdict</code>, <code>set</code>. <i>(Two Sum, Group Anagrams)</i></li>
+          <li><b>Two pointers</b> — sorted array, pair/triplet, palindrome. O(n). <i>(Valid Palindrome, 3Sum)</i></li>
+          <li><b>Sliding window</b> — longest/shortest span with a constraint. O(n). <i>(Longest Substring Without Repeating)</i></li>
+          <li><b>Stack</b> — matching/parentheses, next-greater. <i>(Valid Parentheses)</i></li>
+          <li><b>Sort + greedy</b> — intervals, scheduling. <i>(Merge Intervals)</i></li>
+          <li><b>Heap / top-K</b> — k largest / most frequent → <code>heapq</code>, <code>Counter.most_common</code>. <i>(Top K Frequent)</i></li>
+          <li><b>BFS / DFS</b> — grid/tree/graph traversal, connected components; <code>deque</code> for BFS.</li>
+          <li><b>Binary search</b> — sorted lookup or search-on-answer.</li>
+        </ul>
+      </div>
+
+      <div class="card"><h3>Look-fluent Python</h3>
+        <ul>
+          <li><code>from collections import Counter, defaultdict, deque</code></li>
+          <li><code>Counter(words).most_common(k)</code> · <code>defaultdict(list)</code> · <code>d.get(k, 0)</code></li>
+          <li><code>enumerate(a)</code> · <code>zip(a, b)</code> · <code>sorted(a, key=lambda x: x[1])</code></li>
+          <li>comprehensions · set ops <code>&amp;&nbsp;|&nbsp;-</code> · slicing <code>s[::-1]</code> · f-strings</li>
+          <li><code>heapq.nlargest(k, it)</code> · <code>heappush/heappop</code></li>
+          <li>strings: <code>split() strip() join() .isdigit()</code> · <code>re</code> for parsing</li>
+        </ul>
+      </div>
+
+      <div class="card"><h3>Parsing-flavored — your wheelhouse</h3>
+        <p>Round 1 was parsing; a practical prompt is likely. These also mirror your SQL/regex cheat sheet:</p>
+        <ul>
+          <li><b>Count errors per service</b> from log lines → <code>defaultdict(int)</code> / <code>Counter</code>.</li>
+          <li><b>Dedupe latest by key</b> → dict keyed by id, keep max timestamp <i>(= SQL <code>ROW_NUMBER … = 1</code>)</i>.</li>
+          <li><b>Running total per account</b> → group, sort by date, accumulate <i>(= SQL window <code>SUM() OVER</code>)</i>.</li>
+          <li><b>Extract fields</b> (dates, amounts, IDs) from messy text → <code>re</code> with named groups.</li>
+        </ul>
+      </div>
+
+      <p class="lead">Warm-up set — do these, don't grind new topics</p>
+      <div class="glabel"><span class="glabel-t">Solve &amp; explain aloud</span><span class="gcount" data-count="code">0/6</span></div>
+      <div class="gbar"><i data-bar="code"></i></div>
       <div class="checks">
-        <label class="check"><input type="checkbox" id="sd1" data-group="sleep"><span class="ct">Sleep 7.5–8 hours, no late caffeine</span></label>
-        <label class="check"><input type="checkbox" id="sd2" data-group="sleep"><span class="ct">Morning: 20-min flashcard skim max, real breakfast, log in early, slow breathing</span></label>
-        <label class="check"><input type="checkbox" id="sd3" data-group="sleep"><span class="ct">In the room: clarify before coding, think aloud, state assumptions, test code, state complexity unprompted</span></label>
-        <label class="check"><input type="checkbox" id="sd4" data-group="sleep"><span class="ct">If stuck: narrate approach and simplify</span></label>
-        <label class="check"><input type="checkbox" id="sd5" data-group="sleep"><span class="ct">Lean on real stories: OCR on messy scans, fraud scoring, Automation Limit Zero</span></label>
-        <label class="check"><input type="checkbox" id="sd6" data-group="sleep"><span class="ct">Close with your questions, then the timeline question. Send a thank-you note within 24h</span></label>
+        <label class="check"><input type="checkbox" id="cd1" data-group="code"><span class="ct">Two Sum + Group Anagrams — <b>hash map</b></span></label>
+        <label class="check"><input type="checkbox" id="cd2" data-group="code"><span class="ct">Valid Palindrome / Two Sum II — <b>two pointers</b></span></label>
+        <label class="check"><input type="checkbox" id="cd3" data-group="code"><span class="ct">Longest Substring Without Repeating — <b>sliding window</b></span></label>
+        <label class="check"><input type="checkbox" id="cd4" data-group="code"><span class="ct">Word-frequency / parse-log-line from raw text — <b>string parsing</b></span></label>
+        <label class="check"><input type="checkbox" id="cd5" data-group="code"><span class="ct">Top K Frequent Elements — <b>heap / Counter</b></span></label>
+        <label class="check"><input type="checkbox" id="cd6" data-group="code"><span class="ct">Valid Parentheses or Merge Intervals — <b>stack / sort</b></span></label>
       </div>
-    </section>
 
-    <!-- ===================== CHEAT SHEET ===================== -->
-    <section class="section" data-tab="cheat" role="tabpanel">
-      <h2 class="section-title">Quick Reference</h2>
-      <p class="section-sub">Skim, don't cram.</p>
-
-      <div class="card cheat"><h3>HTTP</h3>
-        <p><span class="k">2xx</span> success (200/201/204) · <span class="k">3xx</span> redirect (301 permanent / 302 temporary / 304) · <span class="k">4xx</span> client (401 unauthenticated / 403 forbidden / 404 / 429 rate-limited) · <span class="k">5xx</span> server.</p>
-        <p><b>JWT</b> = stateless, signed not encrypted, sent as <code>Authorization: Bearer</code>. <b>Session</b> = server-stored state, client holds cookie. <b>429</b> → back off, honor <code>Retry-After</code>.</p>
-      </div>
-      <div class="card cheat"><h3>SQL</h3>
-        <p><b>2nd-highest per group</b> → <code>RANK() OVER (PARTITION BY dept ORDER BY salary DESC)</code> in a CTE, filter rank=2.</p>
-        <p><b>Running total</b> → <code>SUM(amt) OVER (PARTITION BY acct ORDER BY dt)</code>.</p>
-        <p><b>Dedupe latest</b> → <code>ROW_NUMBER() OVER (PARTITION BY key ORDER BY updated_at DESC) = 1</code>.</p>
-      </div>
-      <div class="card cheat"><h3>Regex</h3>
-        <p>Greedy <code>.*</code> grabs to last match; lazy <code>.*?</code> grabs each. Lookahead <code>(?=...)</code>/<code>(?!...)</code>, lookbehind <code>(?&lt;=...)</code>/<code>(?&lt;!...)</code> — zero-width, don't consume. Catastrophic backtracking = nested ambiguous quantifiers on bad input.</p>
-      </div>
-      <div class="card cheat"><h3>Queues</h3>
-        <p><b>RabbitMQ / SQS</b> = one message to one consumer, deleted after ack, supports DLQ for poison messages. <b>Kafka</b> = retained partitioned log, replayable, consumer-group offsets. <b>TEAL uses RabbitMQ</b> in production for distributed scrapers.</p>
-      </div>
-      <div class="card cheat"><h3>Search</h3>
-        <p><b>Inverted index</b> = term → posting list of doc IDs. <b>Analyzer</b> = tokenize, lowercase, stem, stop-words (index-time and query-time must match). Relevance via TF-IDF / BM25.</p>
-      </div>
-      <div class="card cheat"><h3>OCR / PDF</h3>
-        <p><b>Native PDF</b> → PyMuPDF (fast + layout) or pdfplumber (tables/coordinates). <b>Scanned PDF</b> = an image — pdfplumber/PyMuPDF <b>CANNOT</b> OCR it — render then Tesseract/pytesseract or cloud OCR.</p>
-      </div>
-      <div class="card cheat"><h3>Concurrency</h3>
-        <p><b>GIL</b> = one thread executes Python bytecode at a time. Threads/asyncio → I/O-bound (scraping). Multiprocessing → CPU-bound (OCR/parsing).</p>
-      </div>
-    </section>
-
-    <!-- ===================== SOURCES ===================== -->
-    <section class="section" data-tab="sources" role="tabpanel">
-      <h2 class="section-title">Sources &amp; Study Links</h2>
-      <p class="section-sub">Per topic: 📄 docs · 🎬 detailed video · ⚡ crash course · 🎮 play &amp; learn. Mark a topic <b>Reviewed</b> to earn XP toward the 🎓 Well-Read badge.</p>
-
-      <div class="card src">
-        <div class="src-head"><h3>HTTP status &amp; headers</h3>
-          <label class="rev"><input type="checkbox" id="src1" data-group="sources"><span></span></label></div>
+      <div class="card src" style="margin-top:14px"><div class="src-head"><h3>Practice sites</h3></div>
         <div class="links">
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"><span class="lk-ic">📄</span><span class="lk-tx"><b>Docs</b> — MDN: HTTP response status codes</span><span class="lk-ar">↗</span></a>
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=lIIq09MEFsE"><span class="lk-ic">🎬</span><span class="lk-tx"><b>Detailed</b> — HTTP status codes in 12 minutes</span><span class="lk-ar">↗</span></a>
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=ddnY4hhcUsk"><span class="lk-ic">⚡</span><span class="lk-tx"><b>Crash</b> — 1xx–5xx explained with examples</span><span class="lk-ar">↗</span></a>
-          <a class="lk play" target="_blank" rel="noopener noreferrer" href="https://httpstat.us"><span class="lk-ic">🎮</span><span class="lk-tx"><b>Play</b> — httpstat.us: return any status code on demand</span><span class="lk-ar">↗</span></a>
+          <a class="lk play" target="_blank" rel="noopener noreferrer" href="https://neetcode.io/practice"><span class="lk-ic">🎮</span><span class="lk-tx"><b>NeetCode</b> — patterns roadmap (start with the easies)</span><span class="lk-ar">↗</span></a>
+          <a class="lk play" target="_blank" rel="noopener noreferrer" href="https://leetcode.com/studyplan/top-interview-150/"><span class="lk-ic">🎮</span><span class="lk-tx"><b>LeetCode</b> — Top Interview 150 study plan</span><span class="lk-ar">↗</span></a>
+          <a class="lk play" target="_blank" rel="noopener noreferrer" href="https://www.hackerrank.com/domains/python"><span class="lk-ic">🎮</span><span class="lk-tx"><b>HackerRank</b> — Python track (fluency drills)</span><span class="lk-ar">↗</span></a>
+          <a class="lk play" target="_blank" rel="noopener noreferrer" href="https://platform.stratascratch.com/coding"><span class="lk-ic">🎮</span><span class="lk-tx"><b>StrataScratch</b> — data-engineering coding problems</span><span class="lk-ar">↗</span></a>
         </div>
       </div>
 
-      <div class="card src">
-        <div class="src-head"><h3>Auth — JWT vs sessions</h3>
-          <label class="rev"><input type="checkbox" id="src2" data-group="sources"><span></span></label></div>
-        <div class="links">
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://jwt.io/introduction"><span class="lk-ic">📄</span><span class="lk-tx"><b>Docs</b> — jwt.io: Introduction to JSON Web Tokens</span><span class="lk-ar">↗</span></a>
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=tbD3Y5H8JoQ"><span class="lk-ic">🎬</span><span class="lk-tx"><b>Detailed</b> — JWT vs Session, explained in 10 min</span><span class="lk-ar">↗</span></a>
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=zCcB8kijVyg"><span class="lk-ic">⚡</span><span class="lk-tx"><b>Crash</b> — JWT auth in 7 minutes (vs sessions)</span><span class="lk-ar">↗</span></a>
-          <a class="lk play" target="_blank" rel="noopener noreferrer" href="https://jwt.io"><span class="lk-ic">🎮</span><span class="lk-tx"><b>Play</b> — jwt.io debugger: decode/encode tokens live</span><span class="lk-ar">↗</span></a>
-        </div>
-      </div>
-
-      <div class="card src">
-        <div class="src-head"><h3>SQL window functions</h3>
-          <label class="rev"><input type="checkbox" id="src3" data-group="sources"><span></span></label></div>
-        <div class="links">
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.postgresql.org/docs/current/tutorial-window.html"><span class="lk-ic">📄</span><span class="lk-tx"><b>Docs</b> — PostgreSQL: Window Functions tutorial</span><span class="lk-ar">↗</span></a>
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=rIcB4zMYMas"><span class="lk-ic">🎬</span><span class="lk-tx"><b>Detailed</b> — Clearly Explained: PARTITION BY, RANK, ROW_NUMBER</span><span class="lk-ar">↗</span></a>
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=y1KCM8vbYe4"><span class="lk-ic">⚡</span><span class="lk-tx"><b>Crash</b> — SQL window functions in 10 minutes</span><span class="lk-ar">↗</span></a>
-          <a class="lk play" target="_blank" rel="noopener noreferrer" href="https://pgexercises.com/questions/window/"><span class="lk-ic">🎮</span><span class="lk-tx"><b>Play</b> — PG Exercises: window-function problems in-browser</span><span class="lk-ar">↗</span></a>
-        </div>
-      </div>
-
-      <div class="card src">
-        <div class="src-head"><h3>Regex</h3>
-          <label class="rev"><input type="checkbox" id="src4" data-group="sources"><span></span></label></div>
-        <div class="links">
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://docs.python.org/3/library/re.html"><span class="lk-ic">📄</span><span class="lk-tx"><b>Docs</b> — Python <code>re</code> module reference</span><span class="lk-ar">↗</span></a>
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=p9uwYMf100A"><span class="lk-ic">🎬</span><span class="lk-tx"><b>Detailed</b> — Lookahead, lookbehind, boundaries &amp; backtracking</span><span class="lk-ar">↗</span></a>
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=ZfQFUJhPqMM"><span class="lk-ic">⚡</span><span class="lk-tx"><b>Crash</b> — Regex crash course for beginners (freeCodeCamp)</span><span class="lk-ar">↗</span></a>
-          <a class="lk play" target="_blank" rel="noopener noreferrer" href="https://regex101.com"><span class="lk-ic">🎮</span><span class="lk-tx"><b>Play</b> — regex101: build &amp; test with live explanation</span><span class="lk-ar">↗</span></a>
-        </div>
-      </div>
-
-      <div class="card src">
-        <div class="src-head"><h3>Queues — RabbitMQ vs Kafka</h3>
-          <label class="rev"><input type="checkbox" id="src5" data-group="sources"><span></span></label></div>
-        <div class="links">
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.rabbitmq.com/tutorials"><span class="lk-ic">📄</span><span class="lk-tx"><b>Docs</b> — RabbitMQ tutorials (TEAL's production queue)</span><span class="lk-ar">↗</span></a>
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=tyrlLoYdodk"><span class="lk-ic">🎬</span><span class="lk-tx"><b>Detailed</b> — Kafka vs RabbitMQ vs SQS: message queues explained</span><span class="lk-ar">↗</span></a>
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=PQHf_IzmUXE"><span class="lk-ic">⚡</span><span class="lk-tx"><b>Crash</b> — Kafka vs RabbitMQ: which one &amp; why</span><span class="lk-ar">↗</span></a>
-        </div>
-      </div>
-
-      <div class="card src">
-        <div class="src-head"><h3>Search — inverted index &amp; analyzers</h3>
-          <label class="rev"><input type="checkbox" id="src6" data-group="sources"><span></span></label></div>
-        <div class="links">
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis.html"><span class="lk-ic">📄</span><span class="lk-tx"><b>Docs</b> — Elasticsearch: text analysis &amp; analyzers</span><span class="lk-ar">↗</span></a>
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=iHHqnyThrqE"><span class="lk-ic">🎬</span><span class="lk-tx"><b>Detailed</b> — Inverted index: the data structure behind search</span><span class="lk-ar">↗</span></a>
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=b3Elk4bp-0M"><span class="lk-ic">⚡</span><span class="lk-tx"><b>Crash</b> — How the inverted index works, in 60 seconds</span><span class="lk-ar">↗</span></a>
-        </div>
-      </div>
-
-      <div class="card src">
-        <div class="src-head"><h3>OCR / PDF parsing</h3>
-          <label class="rev"><input type="checkbox" id="src7" data-group="sources"><span></span></label></div>
-        <div class="links">
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://pymupdf.readthedocs.io/en/latest/recipes-ocr.html"><span class="lk-ic">📄</span><span class="lk-tx"><b>Docs</b> — PyMuPDF: OCR recipes (native vs scanned)</span><span class="lk-ar">↗</span></a>
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=k0Fs16vBv1s"><span class="lk-ic">🎬</span><span class="lk-tx"><b>Detailed</b> — Scanned PDFs: full Tesseract OCR tutorial</span><span class="lk-ar">↗</span></a>
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=Eg5pkNpYdmE"><span class="lk-ic">⚡</span><span class="lk-tx"><b>Crash</b> — Extract text from a scanned PDF (quick setup)</span><span class="lk-ar">↗</span></a>
-        </div>
-      </div>
-
-      <div class="card src">
-        <div class="src-head"><h3>Concurrency &amp; ops</h3>
-          <label class="rev"><input type="checkbox" id="src8" data-group="sources"><span></span></label></div>
-        <div class="links">
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://realpython.com/python-gil/"><span class="lk-ic">📄</span><span class="lk-tx"><b>Docs</b> — Real Python: what the GIL is &amp; why it matters</span><span class="lk-ar">↗</span></a>
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=m70_u0DPK5k"><span class="lk-ic">🎬</span><span class="lk-tx"><b>Detailed</b> — Threading vs multiprocessing in Python</span><span class="lk-ar">↗</span></a>
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=zvXU8jOMxoA"><span class="lk-ic">⚡</span><span class="lk-tx"><b>Crash</b> — The GIL: why multi-threading is a "myth" (2 min)</span><span class="lk-ar">↗</span></a>
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://docs.python.org/3/howto/logging.html"><span class="lk-ic">📘</span><span class="lk-tx"><b>Bonus</b> — Python logging HOWTO (logging over print)</span><span class="lk-ar">↗</span></a>
-          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=A3FkYRN9qog"><span class="lk-ic">🎬</span><span class="lk-tx"><b>Bonus video</b> — Python logging in under 10 minutes</span><span class="lk-ar">↗</span></a>
-        </div>
+      <div class="card"><h3>Do NOT do tonight</h3>
+        <ul>
+          <li>New hard topics: DP, advanced graphs, tries, segment trees.</li>
+          <li>A brand-new problem at 11pm that rattles you. Warm up on patterns you know.</li>
+          <li>Silent coding. Practice <i>narrating</i> — that's half the score in a manager round.</li>
+        </ul>
       </div>
     </section>
 
     <!-- ===================== STORIES ===================== -->
     <section class="section" data-tab="stories" role="tabpanel">
-      <h2 class="section-title">Story Bank</h2>
-      <p class="section-sub">90-second pitch, then 8 STAR stories.</p>
+      <h2 class="section-title">Story Bank &amp; Deep-Dives</h2>
+      <p class="section-sub">90-second pitch, project deep-dive ammo, then 8 STAR stories.</p>
       <div class="pitch">
         <span class="q">&ldquo;</span>I build systems that turn messy real-world data into something structured and reliable. Most recently at Vidal Health, a health insurer, on pharmacy preauthorization automation — systems handling roughly ten to twenty thousand requests a week. I built OCR pipelines pulling structured fields out of messy scanned medical documents, regex and rule-based parsers, ICD-10 validation, and a fraud-scoring engine. The piece I&rsquo;m proudest of is a redesign where eligible requests skip the OCR and AI path entirely through metadata lookups — cost and latency engineering: deciding what doesn&rsquo;t need heavy compute. Before that, at Spinabot, I built and shipped ChatbotBuilder, a production platform on FastAPI with a Salesforce CRM integration. What pulls me to TEAL is that this is the same problem at much larger scale — land records across 900+ government sources, mostly scanned, multiple languages. That&rsquo;s the work I&rsquo;ve been doing for a year, and I want to do it at that scale.<span class="q">&rdquo;</span>
       </div>
+
+      <p class="lead">Deep-dive ammo — architecture · a key decision · a tradeoff · what you'd change</p>
+      <div class="card"><h3>OCR pipeline (Vidal)</h3>
+        <ul>
+          <li><b>Arch:</b> scanned docs → preprocess → OCR → regex/rule parsers → ICD-10 validation → fraud-scoring → structured reporting. ~10–20k/week.</li>
+          <li><b>Decision:</b> rule-based + regex extraction first (interpretable, fast to ship) over a heavier ML approach.</li>
+          <li><b>Tradeoff:</b> rules need maintenance as inputs vary — accepted for speed + transparency in a compliance setting.</li>
+          <li><b>Would change:</b> confidence thresholds + automated accuracy regression tests earlier.</li>
+        </ul>
+      </div>
+      <div class="card"><h3>Automation Limit Zero</h3>
+        <ul>
+          <li><b>Arch:</b> a routing layer before OCR/AI — eligible requests resolved via metadata lookups, skipping heavy compute entirely.</li>
+          <li><b>Decision:</b> spend engineering on <i>what doesn't need computing</i>, not just faster computing.</li>
+          <li><b>Tradeoff:</b> more routing logic + eligibility rules to maintain, for large cost/latency wins.</li>
+          <li><b>Frame the win:</b> share of volume on the cheap path × compute + latency saved ("roughly, based on observed volume").</li>
+        </ul>
+      </div>
+      <div class="card"><h3>Salesforce integration (Spinabot / ChatbotBuilder)</h3>
+        <ul>
+          <li><b>Arch:</b> production FastAPI platform integrating a third-party CRM; shipped LangGraph-based flows.</li>
+          <li><b>Decision / tradeoff:</b> reliability around an external system you don't control — retries, idempotency, failure handling.</li>
+          <li><b>Learned fast:</b> picked up LangGraph to ship — proof you ramp on new tools by building with them.</li>
+        </ul>
+      </div>
+
+      <p class="lead">8 STAR stories — title · reminder · proves</p>
       <div class="story"><div class="n">1</div><div class="body"><div class="st">Owning the OCR pipeline end to end (ingestion to validation to reporting)</div><span class="tag">Proves: Ownership</span></div></div>
       <div class="story"><div class="n">2</div><div class="body"><div class="st">Unclear drug-interaction requirements, built against a 1,921-drug master list, iterated</div><span class="tag">Proves: Navigate ambiguity</span></div></div>
       <div class="story"><div class="n">3</div><div class="body"><div class="st">Automation Limit Zero — found the path that skips expensive compute</div><span class="tag">Proves: Thinks programmatically</span></div></div>
@@ -464,17 +543,88 @@
       <div class="story"><div class="n">8</div><div class="body"><div class="st">A time your first approach was wrong and you changed it</div><span class="tag">Proves: Empathy and humility</span></div></div>
     </section>
 
-    <!-- ===================== RESUME Q&A ===================== -->
-    <section class="section" data-tab="resume" role="tabpanel">
-      <h2 class="section-title">Resume Q&amp;A</h2>
-      <p class="section-sub">The vulnerable questions — condensed answers.</p>
-      <div class="card qa"><p class="q">&ldquo;JD wants 2–5 years, I have ~1&rdquo;</p><p class="a">A year of production ownership at two startups — tens of thousands of weekly requests, real integrations, real debugging. I ramp fast. <span class="stop">[stop talking]</span></p></div>
-      <div class="card qa"><p class="q">&ldquo;You&rsquo;re AI, this is data engineering&rdquo;</p><p class="a">The system around a model is the same job — ingestion, parsing, APIs, reliability. Most of my Vidal work was the pipeline, not the model.</p></div>
-      <div class="card qa"><p class="q">&ldquo;No hands-on RabbitMQ/Solr&rdquo;</p><p class="a">Haven&rsquo;t run them in production. I understand the model, and I&rsquo;ve built equivalent reliability logic by hand. I learn tools fastest by shipping with them.</p></div>
-      <div class="card qa"><p class="q">&ldquo;Scraping lighter than parsing&rdquo;</p><p class="a">True. My depth is transformation — OCR, regex, validation. Ingestion is what I want to grow into.</p></div>
-      <div class="card qa"><p class="q">&ldquo;Vidal internship just ended&rdquo;</p><p class="a">Fixed-term internship concluded. Immediate joiner.</p></div>
-      <div class="card qa"><p class="q">&ldquo;Final-year student, available full time?&rdquo;</p><p class="a">Confirm graduation and availability clearly, no ambiguity.</p></div>
-      <div class="card qa"><p class="q">&ldquo;Are the numbers real?&rdquo;</p><p class="a">Know the source of every figure. Say &ldquo;roughly, based on observed volume&rdquo; if it&rsquo;s an estimate, not a dashboard metric.</p></div>
+    <!-- ===================== CHEAT SHEET ===================== -->
+    <section class="section" data-tab="cheat" role="tabpanel">
+      <h2 class="section-title">Quick Reference</h2>
+      <p class="section-sub">Skim, don't cram.</p>
+      <div class="card cheat"><h3>Concurrency</h3><p><b>GIL</b> = one thread executes Python bytecode at a time. Threads/asyncio → I/O-bound (scraping). Multiprocessing → CPU-bound (OCR/parsing). Decouple stages with a queue.</p></div>
+      <div class="card cheat"><h3>Queues</h3><p><b>RabbitMQ / SQS</b> = one message to one consumer, deleted after ack, DLQ for poison messages. <b>Kafka</b> = retained partitioned log, replayable, consumer-group offsets. <b>TEAL uses RabbitMQ</b> for distributed scrapers.</p></div>
+      <div class="card cheat"><h3>OCR / PDF</h3><p><b>Native PDF</b> → PyMuPDF (fast + layout) or pdfplumber (tables). <b>Scanned PDF</b> = an image — PyMuPDF/pdfplumber <b>CANNOT</b> OCR it — render then Tesseract/pytesseract or cloud OCR.</p></div>
+      <div class="card cheat"><h3>Search</h3><p><b>Inverted index</b> = term → posting list of doc IDs. <b>Analyzer</b> = tokenize, lowercase, stem, stop-words (index-time and query-time must match). Relevance via TF-IDF / BM25.</p></div>
+      <div class="card cheat"><h3>SQL</h3>
+        <p><b>2nd-highest per group</b> → <code>RANK() OVER (PARTITION BY dept ORDER BY salary DESC)</code>, filter rank=2.</p>
+        <p><b>Running total</b> → <code>SUM(amt) OVER (PARTITION BY acct ORDER BY dt)</code>.</p>
+        <p><b>Dedupe latest</b> → <code>ROW_NUMBER() OVER (PARTITION BY key ORDER BY updated_at DESC) = 1</code>.</p>
+      </div>
+      <div class="card cheat"><h3>HTTP</h3><p><span class="k">2xx</span> ok · <span class="k">3xx</span> redirect · <span class="k">4xx</span> client (401 unauth / 403 forbidden / 429 rate-limited) · <span class="k">5xx</span> server. <b>JWT</b> = stateless, signed not encrypted, <code>Authorization: Bearer</code>. <b>429</b> → back off, honor <code>Retry-After</code>.</p></div>
+      <div class="card cheat"><h3>Regex</h3><p>Greedy <code>.*</code> grabs to last match; lazy <code>.*?</code> grabs each. Lookahead <code>(?=...)</code>/<code>(?!...)</code>, lookbehind <code>(?&lt;=...)</code>/<code>(?&lt;!...)</code> — zero-width. Catastrophic backtracking = nested ambiguous quantifiers.</p></div>
+    </section>
+
+    <!-- ===================== SOURCES ===================== -->
+    <section class="section" data-tab="sources" role="tabpanel">
+      <h2 class="section-title">Sources &amp; Study Links</h2>
+      <p class="section-sub">📄 docs · 🎬 detailed video · ⚡ crash course · 🎮 play &amp; learn. Mark a topic <b>Reviewed</b> for XP toward the 🎓 Well-Read badge.</p>
+
+      <div class="card src"><div class="src-head"><h3>HTTP status &amp; headers</h3><label class="rev"><input type="checkbox" id="src1" data-group="sources"><span></span></label></div>
+        <div class="links">
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"><span class="lk-ic">📄</span><span class="lk-tx"><b>Docs</b> — MDN: HTTP response status codes</span><span class="lk-ar">↗</span></a>
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=lIIq09MEFsE"><span class="lk-ic">🎬</span><span class="lk-tx"><b>Detailed</b> — HTTP status codes in 12 minutes</span><span class="lk-ar">↗</span></a>
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=ddnY4hhcUsk"><span class="lk-ic">⚡</span><span class="lk-tx"><b>Crash</b> — 1xx–5xx explained with examples</span><span class="lk-ar">↗</span></a>
+          <a class="lk play" target="_blank" rel="noopener noreferrer" href="https://httpstat.us"><span class="lk-ic">🎮</span><span class="lk-tx"><b>Play</b> — httpstat.us: return any status code</span><span class="lk-ar">↗</span></a>
+        </div></div>
+
+      <div class="card src"><div class="src-head"><h3>Auth — JWT vs sessions</h3><label class="rev"><input type="checkbox" id="src2" data-group="sources"><span></span></label></div>
+        <div class="links">
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://jwt.io/introduction"><span class="lk-ic">📄</span><span class="lk-tx"><b>Docs</b> — jwt.io: Introduction to JSON Web Tokens</span><span class="lk-ar">↗</span></a>
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=tbD3Y5H8JoQ"><span class="lk-ic">🎬</span><span class="lk-tx"><b>Detailed</b> — JWT vs Session in 10 min</span><span class="lk-ar">↗</span></a>
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=zCcB8kijVyg"><span class="lk-ic">⚡</span><span class="lk-tx"><b>Crash</b> — JWT auth in 7 minutes (vs sessions)</span><span class="lk-ar">↗</span></a>
+          <a class="lk play" target="_blank" rel="noopener noreferrer" href="https://jwt.io"><span class="lk-ic">🎮</span><span class="lk-tx"><b>Play</b> — jwt.io debugger: decode/encode live</span><span class="lk-ar">↗</span></a>
+        </div></div>
+
+      <div class="card src"><div class="src-head"><h3>SQL window functions</h3><label class="rev"><input type="checkbox" id="src3" data-group="sources"><span></span></label></div>
+        <div class="links">
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.postgresql.org/docs/current/tutorial-window.html"><span class="lk-ic">📄</span><span class="lk-tx"><b>Docs</b> — PostgreSQL: Window Functions tutorial</span><span class="lk-ar">↗</span></a>
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=rIcB4zMYMas"><span class="lk-ic">🎬</span><span class="lk-tx"><b>Detailed</b> — Clearly explained: PARTITION BY, RANK, ROW_NUMBER</span><span class="lk-ar">↗</span></a>
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=y1KCM8vbYe4"><span class="lk-ic">⚡</span><span class="lk-tx"><b>Crash</b> — SQL window functions in 10 minutes</span><span class="lk-ar">↗</span></a>
+          <a class="lk play" target="_blank" rel="noopener noreferrer" href="https://pgexercises.com/questions/window/"><span class="lk-ic">🎮</span><span class="lk-tx"><b>Play</b> — PG Exercises: window problems in-browser</span><span class="lk-ar">↗</span></a>
+        </div></div>
+
+      <div class="card src"><div class="src-head"><h3>Regex</h3><label class="rev"><input type="checkbox" id="src4" data-group="sources"><span></span></label></div>
+        <div class="links">
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://docs.python.org/3/library/re.html"><span class="lk-ic">📄</span><span class="lk-tx"><b>Docs</b> — Python <code>re</code> module reference</span><span class="lk-ar">↗</span></a>
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=p9uwYMf100A"><span class="lk-ic">🎬</span><span class="lk-tx"><b>Detailed</b> — Lookahead, lookbehind, boundaries &amp; backtracking</span><span class="lk-ar">↗</span></a>
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=ZfQFUJhPqMM"><span class="lk-ic">⚡</span><span class="lk-tx"><b>Crash</b> — Regex crash course (freeCodeCamp)</span><span class="lk-ar">↗</span></a>
+          <a class="lk play" target="_blank" rel="noopener noreferrer" href="https://regex101.com"><span class="lk-ic">🎮</span><span class="lk-tx"><b>Play</b> — regex101: build &amp; test with live explanation</span><span class="lk-ar">↗</span></a>
+        </div></div>
+
+      <div class="card src"><div class="src-head"><h3>Queues — RabbitMQ vs Kafka</h3><label class="rev"><input type="checkbox" id="src5" data-group="sources"><span></span></label></div>
+        <div class="links">
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.rabbitmq.com/tutorials"><span class="lk-ic">📄</span><span class="lk-tx"><b>Docs</b> — RabbitMQ tutorials (TEAL's production queue)</span><span class="lk-ar">↗</span></a>
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=tyrlLoYdodk"><span class="lk-ic">🎬</span><span class="lk-tx"><b>Detailed</b> — Kafka vs RabbitMQ vs SQS explained</span><span class="lk-ar">↗</span></a>
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=PQHf_IzmUXE"><span class="lk-ic">⚡</span><span class="lk-tx"><b>Crash</b> — Kafka vs RabbitMQ: which &amp; why</span><span class="lk-ar">↗</span></a>
+        </div></div>
+
+      <div class="card src"><div class="src-head"><h3>Search — inverted index &amp; analyzers</h3><label class="rev"><input type="checkbox" id="src6" data-group="sources"><span></span></label></div>
+        <div class="links">
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis.html"><span class="lk-ic">📄</span><span class="lk-tx"><b>Docs</b> — Elasticsearch: text analysis &amp; analyzers</span><span class="lk-ar">↗</span></a>
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=iHHqnyThrqE"><span class="lk-ic">🎬</span><span class="lk-tx"><b>Detailed</b> — Inverted index: the structure behind search</span><span class="lk-ar">↗</span></a>
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=b3Elk4bp-0M"><span class="lk-ic">⚡</span><span class="lk-tx"><b>Crash</b> — How the inverted index works, in 60s</span><span class="lk-ar">↗</span></a>
+        </div></div>
+
+      <div class="card src"><div class="src-head"><h3>OCR / PDF parsing</h3><label class="rev"><input type="checkbox" id="src7" data-group="sources"><span></span></label></div>
+        <div class="links">
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://pymupdf.readthedocs.io/en/latest/recipes-ocr.html"><span class="lk-ic">📄</span><span class="lk-tx"><b>Docs</b> — PyMuPDF: OCR recipes (native vs scanned)</span><span class="lk-ar">↗</span></a>
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=k0Fs16vBv1s"><span class="lk-ic">🎬</span><span class="lk-tx"><b>Detailed</b> — Scanned PDFs: full Tesseract OCR tutorial</span><span class="lk-ar">↗</span></a>
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=Eg5pkNpYdmE"><span class="lk-ic">⚡</span><span class="lk-tx"><b>Crash</b> — Extract text from a scanned PDF (quick setup)</span><span class="lk-ar">↗</span></a>
+        </div></div>
+
+      <div class="card src"><div class="src-head"><h3>Concurrency &amp; ops</h3><label class="rev"><input type="checkbox" id="src8" data-group="sources"><span></span></label></div>
+        <div class="links">
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://realpython.com/python-gil/"><span class="lk-ic">📄</span><span class="lk-tx"><b>Docs</b> — Real Python: what the GIL is &amp; why it matters</span><span class="lk-ar">↗</span></a>
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=m70_u0DPK5k"><span class="lk-ic">🎬</span><span class="lk-tx"><b>Detailed</b> — Threading vs multiprocessing in Python</span><span class="lk-ar">↗</span></a>
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=zvXU8jOMxoA"><span class="lk-ic">⚡</span><span class="lk-tx"><b>Crash</b> — The GIL: why multi-threading is a "myth" (2 min)</span><span class="lk-ar">↗</span></a>
+          <a class="lk" target="_blank" rel="noopener noreferrer" href="https://docs.python.org/3/howto/logging.html"><span class="lk-ic">📘</span><span class="lk-tx"><b>Bonus</b> — Python logging HOWTO (logging over print)</span><span class="lk-ar">↗</span></a>
+        </div></div>
     </section>
 
     <!-- ===================== COMPANY ===================== -->
@@ -485,26 +635,27 @@
         <ul class="facts">
           <li><span class="lbl">Who</span>Bengaluru (Indiranagar), founded 2018. ~71 employees.</li>
           <li><span class="lbl">Founders</span>Kshitij Batra (CEO, economist, ex-Housing.com/IDFC/World Bank) and Rohan Shridhar (COO, real estate lawyer).</li>
-          <li><span class="lbl">Product</span>Property title / due-diligence intelligence — aggregates 900+ government/court/tribunal sources, cleans/translates/links via AI/ML. Positioned as &ldquo;CIBIL for property.&rdquo;</li>
+          <li><span class="lbl">Product</span>Property title / due-diligence intelligence — aggregates 900+ government/court/tribunal sources, cleans/translates/links via AI/ML. &ldquo;CIBIL for property.&rdquo;</li>
           <li><span class="lbl">Clients</span>HDFC, Kotak Mahindra, HomeFirst, ICICI, Bajaj Finserv.</li>
           <li><span class="lbl">Funding</span>~$2.71M total (Info Edge seed 2019, Omidyar-led Pre-Series A 2022).</li>
           <li><span class="lbl">Stack</span>Python, RabbitMQ, SQL/Postgres, React/Node. JD also lists Solr, AWS, Tesseract, Grafana as nice-to-haves.</li>
-          <li><span class="lbl">Interview pattern</span>One technical round (practical Python/parsing + light DSA + resume), then a culture round with the manager.</li>
+          <li><span class="lbl">Interview pattern</span>Technical round (practical Python/parsing + light DSA + resume), then this manager round — technical + fit. They flagged there may be <b>live coding + light DSA</b> here too (see Code &amp; DSA).</li>
         </ul>
       </div>
     </section>
 
-    <!-- ===================== QUESTIONS ===================== -->
+    <!-- ===================== ASK THEM ===================== -->
     <section class="section" data-tab="ask" role="tabpanel">
-      <h2 class="section-title">Questions to Ask Them</h2>
-      <p class="section-sub">Close with these, then the timeline question.</p>
+      <h2 class="section-title">Questions for the Manager</h2>
+      <p class="section-sub">Manager-level questions — they signal you think about the team and the work, not just the code.</p>
       <ol class="ask">
-        <li>How is the data team structured today, and who would I work with daily?</li>
-        <li>What does the scraping/parsing stack look like now — still Python + RabbitMQ? Where does Solr fit?</li>
-        <li>What would my first project likely be?</li>
-        <li>How do you balance shipping speed against pipeline reliability on a small team?</li>
-        <li>What does success look like for this role at 6 months?</li>
-        <li>What&rsquo;s the biggest data-quality headache right now?</li>
+        <li>What does the data team's biggest technical challenge look like over the next 6–12 months?<span class="why">shows you think about roadmap, not just tasks</span></li>
+        <li>How do you balance shipping speed against pipeline reliability on a small team?<span class="why">their exact tension — invites a real answer</span></li>
+        <li>What does the first 30/60/90 days look like for this role, and what would &ldquo;great&rdquo; look like at 6 months?<span class="why">signals you plan to ramp and deliver</span></li>
+        <li>When a source breaks or data quality dips, how does the team handle it today — on-call, ownership, process?<span class="why">shows you care about ops reliability</span></li>
+        <li>How do you like to give feedback and support people's growth?<span class="why">coachability + you value a good manager</span></li>
+        <li>Where is the platform heading — more scale, more ML, new data domains? Where does Solr fit?<span class="why">genuine domain curiosity</span></li>
+        <li>How does the team make decisions when there's technical disagreement?<span class="why">culture + collaboration fit</span></li>
       </ol>
     </section>
 
@@ -519,75 +670,62 @@
 <script>
 (function(){
   "use strict";
-
   var STORE = window.localStorage;
   function get(k){ try{ return STORE.getItem(k); }catch(e){ return null; } }
   function set(k,v){ try{ STORE.setItem(k,v); }catch(e){} }
   function del(k){ try{ STORE.removeItem(k); }catch(e){} }
-  var reduceMotion = false;
-  try{ reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+  var reduceMotion=false; try{ reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
 
-  /* ---------- Countdown ---------- */
-  var TARGET = new Date("2026-07-24T15:00:00+05:30").getTime();
-  var cdNum = document.getElementById("cd-num");
-  var eyebrow = document.querySelector(".cd-eyebrow");
-  var timer = null;
-  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  /* Countdown -> Wed 29 Jul 2026, 12:00 PM IST */
+  var TARGET=new Date("2026-07-29T12:00:00+05:30").getTime();
+  var cdNum=document.getElementById("cd-num");
+  var eyebrow=document.querySelector(".cd-eyebrow");
+  var timer=null;
+  function pad(n){ return (n<10?"0":"")+n; }
   function tick(){
-    var diff = TARGET - Date.now();
-    if(diff <= 0){
-      cdNum.textContent = "Good luck — you've done the work.";
+    var diff=TARGET-Date.now();
+    if(diff<=0){
+      cdNum.textContent="Good luck — you've done the work.";
       cdNum.classList.add("done");
-      if(eyebrow){ eyebrow.style.display = "none"; }
-      if(timer){ clearInterval(timer); timer = null; }
+      if(eyebrow){ eyebrow.style.display="none"; }
+      if(timer){ clearInterval(timer); timer=null; }
       return;
     }
-    var total = Math.floor(diff / 1000);
-    var h = Math.floor(total / 3600);
-    var m = Math.floor((total % 3600) / 60);
-    var s = total % 60;
-    cdNum.textContent = h + "h " + pad(m) + "m " + pad(s) + "s";
+    var total=Math.floor(diff/1000), h=Math.floor(total/3600), m=Math.floor((total%3600)/60), s=total%60;
+    cdNum.textContent=h+"h "+pad(m)+"m "+pad(s)+"s";
   }
 
-  /* ---------- Tabs ---------- */
-  var TAB_KEY = "teal:tab";
-  var tabs = document.querySelectorAll(".tab");
-  var sections = document.querySelectorAll(".section");
+  /* Tabs */
+  var TAB_KEY="teal:r2:tab";
+  var tabs=document.querySelectorAll(".tab");
+  var sections=document.querySelectorAll(".section");
   function showTab(name){
-    for(var i=0;i<sections.length;i++){ sections[i].hidden = (sections[i].getAttribute("data-tab") !== name); }
-    for(var j=0;j<tabs.length;j++){
-      var on = (tabs[j].getAttribute("data-tab") === name);
-      tabs[j].classList.toggle("active", on);
-      tabs[j].setAttribute("aria-selected", on ? "true" : "false");
-    }
-    set(TAB_KEY, name);
-    window.scrollTo(0, 0);
+    for(var i=0;i<sections.length;i++){ sections[i].hidden=(sections[i].getAttribute("data-tab")!==name); }
+    for(var j=0;j<tabs.length;j++){ var on=(tabs[j].getAttribute("data-tab")===name); tabs[j].classList.toggle("active",on); tabs[j].setAttribute("aria-selected",on?"true":"false"); }
+    set(TAB_KEY,name); window.scrollTo(0,0);
   }
-  function isValidTab(name){
-    for(var i=0;i<tabs.length;i++){ if(tabs[i].getAttribute("data-tab") === name){ return true; } }
-    return false;
-  }
+  function isValidTab(name){ for(var i=0;i<tabs.length;i++){ if(tabs[i].getAttribute("data-tab")===name) return true; } return false; }
 
-  /* ---------- Gamification config ---------- */
-  var GROUPS = [
-    { key:"today",     badge:"b_today" },
-    { key:"revise",    badge:"b_revise" },
-    { key:"skip",      badge:"b_skip" },
-    { key:"logistics", badge:"b_logi" },
-    { key:"sleep",     badge:"b_sleep" },
-    { key:"sources",   badge:"b_read" }
+  /* Gamification */
+  var GROUPS=[
+    {key:"tonight",  badge:"b_night"},
+    {key:"morning",  badge:"b_morn"},
+    {key:"rehearse", badge:"b_reh"},
+    {key:"code",     badge:"b_code"},
+    {key:"logistics",badge:"b_logi"},
+    {key:"sources",  badge:"b_read"}
   ];
-  var BADGE_MAP = {
-    b_today:{icon:"🔥",label:"Today Crushed"},
-    b_revise:{icon:"📚",label:"Revision Master"},
-    b_skip:{icon:"🧭",label:"Focus Locked"},
-    b_logi:{icon:"🎒",label:"Logistics Set"},
-    b_sleep:{icon:"😴",label:"Well Rested"},
+  var BADGE_MAP={
+    b_night:{icon:"🌙",label:"Night Prep Done"},
+    b_morn:{icon:"☀️",label:"Morning Ready"},
+    b_reh:{icon:"🎤",label:"Rehearsed"},
+    b_code:{icon:"💻",label:"Fingers Warm"},
+    b_logi:{icon:"🎒",label:"Set Up"},
     b_read:{icon:"🎓",label:"Well-Read"},
-    b_ready:{icon:"🏆",label:"Interview Ready"}
+    b_ready:{icon:"🏆",label:"Manager Ready"}
   };
-  var LEVELS = [
-    {min:100,name:"Interview Ready 🎯"},
+  var LEVELS=[
+    {min:100,name:"Manager Ready 🎯"},
     {min:80, name:"Battle Ready"},
     {min:60, name:"Sharp"},
     {min:40, name:"Locked In"},
@@ -596,158 +734,130 @@
   ];
   function levelFor(pct){ for(var i=0;i<LEVELS.length;i++){ if(pct>=LEVELS[i].min) return LEVELS[i].name; } return "Warming Up"; }
 
-  var boxes = document.querySelectorAll('input[type="checkbox"][id]');
-  var CK = "teal:ck:";
-  var BK = "teal:badges";
+  var boxes=document.querySelectorAll('input[type="checkbox"][id]');
+  var CK="teal:r2:ck:";
+  var BK="teal:r2:badges";
 
   function stats(){
-    var total=0, done=0, byGroup={};
-    for(var g=0; g<GROUPS.length; g++){ byGroup[GROUPS[g].key] = {done:0,total:0}; }
+    var total=0,done=0,byGroup={};
+    for(var g=0;g<GROUPS.length;g++){ byGroup[GROUPS[g].key]={done:0,total:0}; }
     for(var i=0;i<boxes.length;i++){
-      var cb=boxes[i]; var grp=cb.getAttribute("data-group");
+      var cb=boxes[i], grp=cb.getAttribute("data-group");
       total++; if(cb.checked) done++;
       if(byGroup[grp]){ byGroup[grp].total++; if(cb.checked) byGroup[grp].done++; }
     }
-    return {total:total, done:done, byGroup:byGroup};
+    return {total:total,done:done,byGroup:byGroup};
   }
-
   function computeUnlocked(){
-    var s=stats(), ids=[];
-    for(var i=0;i<GROUPS.length;i++){
-      var gb=s.byGroup[GROUPS[i].key];
-      if(gb.total>0 && gb.done===gb.total) ids.push(GROUPS[i].badge);
-    }
-    if(s.total>0 && s.done===s.total) ids.push("b_ready");
+    var s=stats(),ids=[];
+    for(var i=0;i<GROUPS.length;i++){ var gb=s.byGroup[GROUPS[i].key]; if(gb.total>0&&gb.done===gb.total) ids.push(GROUPS[i].badge); }
+    if(s.total>0&&s.done===s.total) ids.push("b_ready");
     return ids;
   }
 
-  /* DOM refs for status */
-  var ringEl=document.getElementById("ring"), ringPct=document.getElementById("ringPct");
-  var levelName=document.getElementById("levelName"), xpText=document.getElementById("xpText");
-  var pctBig=document.getElementById("pctBig"), xpBar=document.getElementById("xpBar");
-  var todayCount=document.getElementById("todayCount"), todayBar=document.getElementById("todayBar");
+  var ringEl=document.getElementById("ring"),ringPct=document.getElementById("ringPct");
+  var levelName=document.getElementById("levelName"),xpText=document.getElementById("xpText");
+  var pctBig=document.getElementById("pctBig"),xpBar=document.getElementById("xpBar");
   var badgeEls=document.querySelectorAll(".badge");
 
   function render(){
     var s=stats();
-    var pct = s.total ? Math.round(s.done / s.total * 100) : 0;
-    if(ringEl) ringEl.style.setProperty("--pct", pct + "%");
-    if(ringPct) ringPct.textContent = pct + "%";
-    if(levelName) levelName.textContent = levelFor(pct);
-    if(xpText) xpText.textContent = (s.done*10) + " / " + (s.total*10) + " XP";
-    if(pctBig) pctBig.textContent = pct + "%";
-    if(xpBar) xpBar.style.width = pct + "%";
+    var pct=s.total?Math.round(s.done/s.total*100):0;
+    if(ringEl) ringEl.style.setProperty("--pct",pct+"%");
+    if(ringPct) ringPct.textContent=pct+"%";
+    if(levelName) levelName.textContent=levelFor(pct);
+    if(xpText) xpText.textContent=(s.done*10)+" / "+(s.total*10)+" XP";
+    if(pctBig) pctBig.textContent=pct+"%";
+    if(xpBar) xpBar.style.width=pct+"%";
     for(var i=0;i<GROUPS.length;i++){
-      var key=GROUPS[i].key, gb=s.byGroup[key];
+      var key=GROUPS[i].key,gb=s.byGroup[key];
       var cEl=document.querySelector('[data-count="'+key+'"]');
       var bEl=document.querySelector('[data-bar="'+key+'"]');
-      var w = gb.total ? (gb.done/gb.total*100) : 0;
-      if(cEl){ cEl.textContent = gb.done + "/" + gb.total; cEl.classList.toggle("full", gb.total>0 && gb.done===gb.total); }
-      if(bEl){ bEl.style.width = w + "%"; }
+      var w=gb.total?(gb.done/gb.total*100):0;
+      if(cEl){ cEl.textContent=gb.done+"/"+gb.total; cEl.classList.toggle("full",gb.total>0&&gb.done===gb.total); }
+      if(bEl){ bEl.style.width=w+"%"; }
     }
-    var td=s.byGroup["today"];
-    if(todayCount) todayCount.textContent = td.done + "/" + td.total + " done";
-    if(todayBar) todayBar.style.width = (td.total ? td.done/td.total*100 : 0) + "%";
     var unlocked=computeUnlocked();
     for(var b=0;b<badgeEls.length;b++){
       var id=badgeEls[b].getAttribute("data-badge");
       var was=badgeEls[b].classList.contains("earned");
       var now=unlocked.indexOf(id)>=0;
-      badgeEls[b].classList.toggle("earned", now);
-      if(now && !was){ badgeEls[b].classList.add("pop"); (function(el){ setTimeout(function(){ el.classList.remove("pop"); },520); })(badgeEls[b]); }
+      badgeEls[b].classList.toggle("earned",now);
+      if(now&&!was){ badgeEls[b].classList.add("pop"); (function(el){ setTimeout(function(){ el.classList.remove("pop"); },520); })(badgeEls[b]); }
     }
   }
 
-  /* ---------- Rewards ---------- */
   function getCelebrated(){ try{ return JSON.parse(get(BK)||"[]"); }catch(e){ return []; } }
-  function setCelebrated(a){ set(BK, JSON.stringify(a)); }
+  function setCelebrated(a){ set(BK,JSON.stringify(a)); }
 
-  function toast(html, big){
+  function toast(html,big){
     var t=document.createElement("div"); t.className="toast"+(big?" big":""); t.innerHTML=html;
     document.body.appendChild(t);
     requestAnimationFrame(function(){ t.classList.add("show"); });
-    setTimeout(function(){ t.classList.remove("show"); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); }, 320); }, big?2200:1300);
+    setTimeout(function(){ t.classList.remove("show"); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },320); }, big?2200:1300);
   }
-
   function confetti(){
     if(reduceMotion) return;
-    var c=document.getElementById("fx"); if(!c || !c.getContext) return;
-    var ctx=c.getContext("2d"); var W=c.width=window.innerWidth, H=c.height=window.innerHeight;
+    var c=document.getElementById("fx"); if(!c||!c.getContext) return;
+    var ctx=c.getContext("2d"),W=c.width=window.innerWidth,H=c.height=window.innerHeight;
     var colors=["#0D5C57","#7ad6c9","#f5c451","#ffffff","#2ea89b"];
     var P=[]; for(var i=0;i<130;i++){ P.push({x:W/2,y:H*0.26,vx:(Math.random()-0.5)*11,vy:Math.random()*-11-3,g:0.28+Math.random()*0.12,s:4+Math.random()*5,c:colors[i%colors.length],a:1,rot:Math.random()*6.28,vr:(Math.random()-0.5)*0.4}); }
     var start=performance.now();
     function frame(now){
-      var elapsed=now-start; ctx.clearRect(0,0,W,H); var alive=false;
+      var el=now-start; ctx.clearRect(0,0,W,H); var alive=false;
       for(var i=0;i<P.length;i++){ var p=P[i]; p.vy+=p.g; p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr; p.a-=0.008;
-        if(p.a>0 && p.y<H+20){ alive=true; ctx.globalAlpha=Math.max(0,p.a); ctx.fillStyle=p.c; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.62); ctx.restore(); } }
+        if(p.a>0&&p.y<H+20){ alive=true; ctx.globalAlpha=Math.max(0,p.a); ctx.fillStyle=p.c; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.62); ctx.restore(); } }
       ctx.globalAlpha=1;
-      if(alive && elapsed<4200){ requestAnimationFrame(frame); } else { ctx.clearRect(0,0,W,H); }
+      if(alive&&el<4200){ requestAnimationFrame(frame); } else { ctx.clearRect(0,0,W,H); }
     }
     requestAnimationFrame(frame);
   }
-
   function celebrate(id){
     var b=BADGE_MAP[id]; if(!b) return;
-    var trophy = (id==="b_ready");
+    var trophy=(id==="b_ready");
     toast('<i>'+b.icon+'</i><span class="sm">'+(trophy?"You're ready":"Badge unlocked")+'</span><b>'+b.label+'</b>', true);
     confetti();
     try{ if(navigator.vibrate) navigator.vibrate(trophy?[40,50,40,50,60]:[25,35,25]); }catch(e){}
   }
-
-  // returns array of newly-earned badge ids
   function refreshBadges(doCelebrate){
-    var unlocked=computeUnlocked();
-    var cel=getCelebrated();
-    var newly=[];
+    var unlocked=computeUnlocked(),cel=getCelebrated(),newly=[];
     for(var i=0;i<unlocked.length;i++){ if(cel.indexOf(unlocked[i])<0) newly.push(unlocked[i]); }
-    setCelebrated(unlocked.slice()); // drop any that became locked again
+    setCelebrated(unlocked.slice());
     if(doCelebrate){ for(var j=0;j<newly.length;j++){ celebrate(newly[j]); } }
     return newly;
   }
 
-  /* ---------- Checkbox persistence ---------- */
   function initChecks(){
     for(var i=0;i<boxes.length;i++){
       var cb=boxes[i];
-      if(get(CK + cb.id) === "1"){ cb.checked = true; }
-      cb.addEventListener("change", function(){
-        if(this.checked){ set(CK + this.id, "1"); } else { del(CK + this.id); }
+      if(get(CK+cb.id)==="1"){ cb.checked=true; }
+      cb.addEventListener("change",function(){
+        if(this.checked){ set(CK+this.id,"1"); } else { del(CK+this.id); }
         render();
-        var newly = refreshBadges(true);
-        if(this.checked && newly.length === 0){ toast("+10 XP"); }
+        var newly=refreshBadges(true);
+        if(this.checked&&newly.length===0){ toast("+10 XP"); }
       });
     }
   }
-
   function resetAll(){
     if(!window.confirm("Reset all progress? This clears every check and badge saved on this device.")) return;
-    for(var i=0;i<boxes.length;i++){ boxes[i].checked=false; del(CK + boxes[i].id); }
-    setCelebrated([]);
-    render();
+    for(var i=0;i<boxes.length;i++){ boxes[i].checked=false; del(CK+boxes[i].id); }
+    setCelebrated([]); render();
   }
 
-  /* ---------- Init ---------- */
   function init(){
     initChecks();
-    for(var i=0;i<tabs.length;i++){
-      tabs[i].addEventListener("click", function(){ showTab(this.getAttribute("data-tab")); });
-    }
-    if(ringEl){ ringEl.addEventListener("click", function(){ showTab("check"); }); }
+    for(var i=0;i<tabs.length;i++){ tabs[i].addEventListener("click",function(){ showTab(this.getAttribute("data-tab")); }); }
+    if(ringEl){ ringEl.addEventListener("click",function(){ showTab("plan"); }); }
     var resetBtn=document.getElementById("reset-all");
-    if(resetBtn){ resetBtn.addEventListener("click", resetAll); }
-
+    if(resetBtn){ resetBtn.addEventListener("click",resetAll); }
     var saved=get(TAB_KEY);
-    showTab(isValidTab(saved) ? saved : "today");
-
+    showTab(isValidTab(saved)?saved:"plan");
     render();
-    refreshBadges(false); // sync celebrated set silently — no confetti on load
-
-    tick();
-    timer=setInterval(tick, 1000);
+    refreshBadges(false);
+    tick(); timer=setInterval(tick,1000);
   }
-
-  if(document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", init); }
-  else { init(); }
+  if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded",init); } else { init(); }
 })();
 </script>
 </body>
